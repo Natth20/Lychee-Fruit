@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lychee Fruit BV — Premium Exotic Fruits | Hoofddorp</title>
+  <meta name="description"
+    content="Premium exotic fruit importer. Lychee from China, Mango from Brazil, Strawberry from Belgium. Based in Hoofddorp, delivering across Europe.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── PAGE SPECIFIC STYLES ──────────────────── */
+
+    /* ══════════════════════════════════════
+       HERO — CINEMATIC 3D FRUIT ORB
+    ══════════════════════════════════════ */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      /* Midnight Bloom Hero Glow */
+      background:
+        radial-gradient(ellipse 90% 70% at 75% 40%, rgba(232, 49, 90, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 20% 60%, rgba(192, 38, 160, 0.1) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 30% at 50% 100%, rgba(109, 40, 217, 0.1) 0%, transparent 60%);
+    }
+
+    /* subtle particle canvas  */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    /* Micro star-grid */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle 1px at 1px 1px, rgba(232, 49, 90, 0.25) 0%, transparent 100%),
+        linear-gradient(rgba(250, 245, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(250, 245, 255, 0.012) 1px, transparent 1px);
+      background-size: 60px 60px, 80px 80px, 80px 80px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 0 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-txt {
+      max-width: 580px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(52px, 6.5vw, 108px);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+      color: var(--cream);
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      background: var(--grad-rose);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 400;
+      padding-right: 8px;
+    }
+
+    .hero-p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── HERO VISUAL ─────────────────── */
+    .hero-visual {
+      position: relative;
+      z-index: 10;
+      width: 46%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* The outer orbit scene container */
+    .hero-orb-scene {
+      position: relative;
+      width: 480px;
+      height: 480px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.1s ease-out;
+    }
+
+    /* Ambient background glow — Rose/Violet bloom */
+    .orb-ambient {
+      position: absolute;
+      inset: -40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%,
+          rgba(232, 49, 90, 0.45) 0%,
+          rgba(192, 38, 160, 0.25) 35%,
+          rgba(109, 40, 217, 0.10) 65%,
+          transparent 80%);
+      filter: blur(55px);
+      animation: orbPulse 5s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes orbPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    /* ── 3 orbit rings ── */
+    .orb-ring {
+      position: absolute;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform-origin: center;
+    }
+
+    .orb-ring-1 {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed rgba(232, 49, 90, 0.3);
+      margin-top: -240px;
+      margin-left: -240px;
+      animation: orbitSpin 30s linear infinite;
+    }
+
+    .orb-ring-2 {
+      width: 78%;
+      height: 78%;
+      border: 1px solid rgba(192, 38, 160, 0.2);
+      margin-top: calc(-240px * 0.78);
+      margin-left: calc(-240px * 0.78);
+      animation: orbitSpin 20s linear infinite reverse;
+    }
+
+    .orb-ring-3 {
+      width: 55%;
+      height: 55%;
+      border: 1px dashed rgba(250, 245, 255, 0.07);
+      margin-top: calc(-240px * 0.55);
+      margin-left: calc(-240px * 0.55);
+      animation: orbitSpin 14s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* orbit dots */
+    .orb-ring-1::before {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+      top: -4px;
+      left: 50%;
+      margin-left: -4px;
+      box-shadow: 0 0 16px var(--rose), 0 0 6px var(--rose);
+    }
+
+    .orb-ring-2::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      top: -4px;
+      left: 50%;
+      margin-left: -4px;
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    /* ── Main fruit orb (sphere) ── */
+    .orb-sphere {
+      position: absolute;
+      inset: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 5;
+      box-shadow:
+        0 0 0 1px rgba(232, 49, 90, 0.35),
+        0 0 0 3px rgba(232, 49, 90, 0.1),
+        0 30px 80px rgba(0, 0, 0, 0.7),
+        0 0 60px rgba(232, 49, 90, 0.2),
+        inset 0 0 80px rgba(0, 0, 0, 0.35);
+      animation: floatFruit 7s ease-in-out infinite;
+    }
+
+    @keyframes floatFruit {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* actual image inside sphere */
+    .orb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 8s ease;
+      filter: saturate(1.15) contrast(1.05);
+    }
+
+    .orb-sphere:hover .orb-img {
+      transform: scale(1.06);
+    }
+
+    /* glass lens shimmer overlay */
+    .orb-lens {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(255, 255, 255, 0.04) 30%,
+          transparent 60%,
+          rgba(0, 0, 0, 0.3) 100%);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* circular rotating text label */
+    .orb-label-track {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      animation: orbitSpin 18s linear infinite;
+      z-index: 4;
+    }
+
+    .orb-label-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .orb-label-svg text {
+      fill: rgba(232, 49, 90, 0.55);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Floating badges — Frosted Rose Glass */
+    .orb-badge {
+      position: absolute;
+      background: rgba(7, 6, 13, 0.7);
+      border: 1px solid rgba(232, 49, 90, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 100px;
+      padding: 9px 18px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(250, 245, 255, 0.03) inset;
+      animation: badgeFloat 6s ease-in-out infinite;
+    }
+
+    .orb-badge .bd-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      flex-shrink: 0;
+    }
+
+    .orb-badge.bd-1 {
+      top: 12%;
+      left: -30px;
+      animation-delay: 0s;
+    }
+
+    .orb-badge.bd-2 {
+      bottom: 18%;
+      right: -28px;
+      animation-delay: -3s;
+    }
+
+    .orb-badge.bd-3 {
+      bottom: 2%;
+      left: 20%;
+      animation-delay: -1.5s;
+    }
+
+    @keyframes badgeFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* SCROLL CUE */
+    .scroll-down {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 20;
+      opacity: 0.55;
+      transition: opacity 0.3s;
+    }
+
+    .scroll-down:hover {
+      opacity: 1;
+    }
+
+    .mouse {
+      width: 24px;
+      height: 36px;
+      border: 2px solid var(--cream);
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .mouse::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      background: var(--cream);
+      border-radius: 50%;
+      animation: scrollWheel 2s infinite;
+    }
+
+    .scroll-text {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+
+    @keyframes scrollWheel {
+      0% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(-50%, 12px);
+        opacity: 0;
+      }
+    }
+
+    /* ── Responsive hero ── */
+    @media(max-width: 1024px) {
+      .hero-orb-scene {
+        width: 380px;
+        height: 380px;
+      }
+
+      .orb-ring-1 {
+        margin-top: -190px;
+        margin-left: -190px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        padding-top: 80px;
+        gap: 60px;
+      }
+
+      .hero-visual {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-orb-scene {
+        width: 300px;
+        height: 300px;
+      }
+
+      .orb-ring-1 {
+        margin-top: -150px;
+        margin-left: -150px;
+      }
+
+      .hero-badge {
+        margin: 0 auto 24px;
+      }
+
+      .hero-badge::before {
+        display: none;
+      }
+
+      .hero-btns {
+        justify-content: center;
+      }
+
+      .hero-p {
+        margin: 0 auto 40px;
+      }
+
+      .hero-txt {
+        max-width: 100%;
+      }
+
+      .orb-badge.bd-1 {
+        left: -10px;
+      }
+
+      .orb-badge.bd-2 {
+        right: -10px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .hero-orb-scene {
+        width: 260px;
+        height: 260px;
+      }
+
+      .orb-ring-1 {
+        margin-top: -130px;
+        margin-left: -130px;
+      }
+
+      .orb-badge {
+        font-size: 8px;
+        padding: 6px 12px;
+      }
+    }
+
+
+    /* MARQUEE — Rose Gradient Banner */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--grad-rose);
+      padding: 14px 0;
+      position: relative;
+    }
+
+    .marquee-wrap::before,
+    .marquee-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+    }
+
+    .marquee-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, #E8315A 0%, transparent 100%);
+    }
+
+    .marquee-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, #C026A0 0%, transparent 100%);
+    }
+
+    .marquee {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 30s linear infinite;
+      gap: 32px;
+    }
+
+    .marquee span {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.9);
+      text-transform: uppercase;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .marquee span::after {
+      content: '✦';
+      font-size: 10px;
+      opacity: 0.6;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* PRODUCTS BENTO */
+    .products-bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    /* Product Cards — Frosted Cosmic Glass */
+    .p-card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid rgba(232, 49, 90, 0.1);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: all 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .p-card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(232, 49, 90, 0.35);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(232, 49, 90, 0.1);
+    }
+
+    .p-img-wrap {
+      width: 100%;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+      background: rgba(18, 12, 36, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    .p-card:hover .p-img-wrap img {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+
+    .p-emoji {
+      position: absolute;
+      font-size: 80px;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
+      z-index: 2;
+      transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .p-card:hover .p-emoji {
+      transform: scale(1.15) translateY(-10px);
+    }
+
+    .p-tag {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 3;
+      background: rgba(10, 9, 8, 0.7);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .p-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .p-name {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 300;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .p-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+      flex-grow: 1;
+      margin-bottom: 24px;
+    }
+
+    .p-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .p-price {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .p-price small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .btn-add {
+      background: rgba(245, 237, 224, 0.05);
+      border: 1px solid var(--border);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .p-card:hover .btn-add {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+
+    /* SPLIT MUSEUM GALLERY ORIGINS */
+    .origin-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .split-layout {
+      display: flex;
+      width: 100%;
+    }
+
+    .split-left {
+      width: 45%;
+      padding: 100px 80px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .split-right {
+      width: 55%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .split-card {
+      padding: 120px 80px;
+      min-height: 100vh;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .split-card:last-child {
+      border-bottom: none;
+    }
+
+    .sc-img-wrap {
+      width: 100%;
+      height: 480px;
+      border-radius: var(--r);
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .sc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s ease;
+    }
+
+    .split-card:hover .sc-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .o-country {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .o-country::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .o-title {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .o-title em {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .o-p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .o-stats {
+      display: flex;
+      gap: 48px;
+    }
+
+    .os-val {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .os-lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media(max-width: 1024px) {
+      .split-layout {
+        flex-direction: column;
+      }
+
+      .split-left {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 80px 40px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .split-right {
+        width: 100%;
+      }
+
+      .split-card {
+        padding: 80px 40px;
+        min-height: auto;
+      }
+
+      .sc-img-wrap {
+        height: 320px;
+      }
+
+      .o-title {
+        font-size: 44px;
+      }
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--card);
+    }
+
+    .stat-item {
+      padding: 60px 40px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--rose);
+      transition: width 0.4s ease;
+    }
+
+    .stat-item:hover::after {
+      width: 40%;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      color: var(--cream);
+      font-weight: 300;
+      line-height: 1;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .stat-num span {
+      color: var(--cream);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 1024px) {
+      .products-bento {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .origin-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .o-text.right {
+        order: 1;
+      }
+
+      .o-visual {
+        min-height: 400px;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat-item:nth-child(1),
+      .stat-item:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        padding-top: 80px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .hero-badge {
+        margin: 0 auto 24px;
+      }
+
+      .hero-badge::before {
+        display: none;
+      }
+
+      .hero-btns {
+        justify-content: center;
+      }
+
+      .hero-p {
+        margin: 0 auto 40px;
+      }
+
+      .products-bento {
+        grid-template-columns: 1fr;
+      }
+
+      .o-text {
+        padding: 60px 30px;
+      }
+    }
+
+    /* BESTSELLER BADGE */
+    .p-bestseller {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 3;
+      background: linear-gradient(135deg, var(--gold), #D4AF37);
+      color: var(--bg);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* TESTIMONIALS */
+    .testi-section {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .t-card {
+      background: rgba(245, 237, 224, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 40px;
+      transition: all 0.4s ease;
+    }
+
+    .t-card:hover {
+      background: rgba(245, 237, 224, 0.05);
+      transform: translateY(-5px);
+    }
+
+    .t-stars {
+      color: var(--gold);
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .t-quote {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--cream);
+      font-weight: 300;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    .t-author {
+      font-family: var(--font-serif);
+      font-size: 18px;
+    }
+
+    .t-role {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* FAQ SECTION */
+    .faq-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 60px auto 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      padding: 32px 0;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-size: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .faq-btn:hover,
+    .faq-btn.active {
+      color: var(--gold);
+    }
+
+    .faq-icon {
+      font-size: 24px;
+      font-weight: 300;
+      transition: transform 0.4s ease;
+    }
+
+    .faq-btn.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .faq-content p {
+      padding-bottom: 32px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+      max-width: 90%;
+    }
+
+    /* VIP CONCIERGE REDESIGN */
+    .vip-concierge-section {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+    }
+
+    .vip-bg-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle at center, rgba(195, 60, 84, 0.08) 0%, rgba(212, 175, 55, 0.04) 40%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .vip-layout {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .vip-grand-card {
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(20, 18, 17, 0.9), rgba(10, 9, 8, 0.98));
+      border: 1px solid rgba(245, 237, 224, 0.1);
+      border-radius: 32px;
+      padding: 60px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    /* Add inner ring line */
+    .vip-grand-card::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.08);
+      /* faint gold inner ring */
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .vip-glass-panel {
+      display: flex;
+      gap: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .vip-contact-methods {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      justify-content: center;
+      padding-right: 40px;
+      border-right: 1px solid rgba(245, 237, 224, 0.08);
+    }
+
+    .vip-badge {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+      background: rgba(245, 237, 224, 0.02);
+      border: 1px solid transparent;
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+      text-decoration: none;
+    }
+
+    .vip-badge:hover {
+      background: rgba(245, 237, 224, 0.04);
+      border-color: rgba(212, 175, 55, 0.2);
+      transform: translateX(10px);
+    }
+
+    .vb-icon {
+      font-size: 28px;
+      filter: grayscale(100%) brightness(150%);
+      transition: filter 0.4s ease;
+    }
+
+    .vip-badge:hover .vb-icon {
+      filter: none;
+    }
+
+    .vb-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vb-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .vb-val {
+      font-size: 16px;
+      color: var(--cream);
+      font-weight: 300;
+    }
+
+    .vip-form-wrapper {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .vip-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .v-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .v-input-group {
+      position: relative;
+      width: 100%;
+    }
+
+    .v-input-group input,
+    .v-input-group textarea,
+    .v-input-group select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      padding: 24px 0 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hide option bg on some browsers */
+    .v-input-group select option {
+      background: var(--bg);
+      color: var(--cream);
+    }
+
+    .v-input-group textarea {
+      resize: none;
+      min-height: 80px;
+    }
+
+    .v-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: rgba(245, 237, 224, 0.1);
+    }
+
+    .v-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transition: width 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .v-input-group label {
+      position: absolute;
+      top: 24px;
+      left: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Input interaction mechanics */
+    .v-input-group input:focus,
+    .v-input-group input:not(:placeholder-shown),
+    .v-input-group textarea:focus,
+    .v-input-group textarea:not(:placeholder-shown),
+    .v-input-group select:focus,
+    .v-input-group select:valid {
+      outline: none;
+    }
+
+    .v-input-group input:focus~label,
+    .v-input-group input:not(:placeholder-shown)~label,
+    .v-input-group textarea:focus~label,
+    .v-input-group textarea:not(:placeholder-shown)~label,
+    .v-input-group select:focus~label,
+    .v-input-group select:valid~label {
+      top: 0px;
+      font-size: 9px;
+      color: var(--gold);
+    }
+
+    .v-input-group input:focus~.v-line::after,
+    .v-input-group textarea:focus~.v-line::after,
+    .v-input-group select:focus~.v-line::after {
+      width: 100%;
+    }
+
+    .vip-submit-btn {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 24px 32px;
+      background: linear-gradient(135deg, var(--gold), #EDC659);
+      border: none;
+      border-radius: 12px;
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+    }
+
+    .vip-submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-20deg);
+      transition: 0.7s;
+    }
+
+    .vip-submit-btn:hover {
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .vip-submit-btn:hover::before {
+      left: 150%;
+    }
+
+    .v-arrow {
+      transition: transform 0.4s ease;
+    }
+
+    .vip-submit-btn:hover .v-arrow {
+      transform: translateX(8px);
+    }
+
+    @media(max-width: 1024px) {
+      .testi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .vip-glass-panel {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .vip-contact-methods {
+        border-right: none;
+        border-bottom: 1px solid rgba(245, 237, 224, 0.08);
+        padding-right: 0;
+        padding-bottom: 40px;
+      }
+
+      .tl-content {
+        width: 80%;
+      }
+
+      .tl-center-icon {
+        display: none;
+      }
+
+      .tl-left,
+      .tl-right {
+        padding: 40px;
+        text-align: left;
+        margin: 0 auto;
+        align-items: flex-start;
+      }
+
+      .tl-left .o-country {
+        flex-direction: row;
+      }
+
+      .tl-left .o-stats {
+        justify-content: flex-start;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+        border-right: none;
+      }
+
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .v-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .vip-grand-card {
+        padding: 40px 24px;
+        border-radius: 20px;
+      }
+
+      .vip-grand-card::after {
+        inset: 8px;
+        border-radius: 12px;
+      }
+
+      .faq-btn {
+        font-size: 20px;
+      }
+
+      .tl-content {
+        width: 95%;
+        padding: 32px;
+      }
+
+      .o-title {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="loader-logo">Lychee <em>Fruit</em> BV</div>
+    <div class="loader-bar"></div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- Navbar -->
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">Lychee <em>Fruit</em> BV</span>
+    <span class="nav-brand-sub">Hoofddorp · Netherlands</span>
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="index.html" class="active" data-t="f_home">Home</a></li>
+    <li><a href="products.html"  data-t="nav_products">Collection</a></li>
+    <li><a href="about.html"  data-t="nav_about">Atelier</a></li>
+    <li><a href="shipping.html"  data-t="f_shipping">Logistics</a></li>
+    <li><a href="contact.html"  data-t="nav_contact">Contact</a></li>
+  </ul>
+  
+  <div class="nav-actions" style="display:flex; align-items:center; gap:16px;">
+    <div id="lang-sw" class="dock-lang" style="position:static; background:transparent; border:none; padding:0;">
+      <button class="lbtn on" data-l="en">EN</button>
+      <button class="lbtn" data-l="nl">NL</button>
+    </div>
+    <a class="nav-cart-btn " href="cart.html" title="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+      <span class="cart-count"></span>
+    </a>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-txt">
+        <div class="hero-badge rv" data-t="hero_label">Premium Exotic Imports</div>
+        <h1 class="hero-h1 rv d1">Nature's<br><em>Finest</em> Fruits</h1>
+        <p class="hero-p rv d2" data-t="hero_p">Cultivated in the world's finest microclimates. Handpicked,
+          cold-preserved, and delivered to your door in 48 hours.</p>
+        <div class="hero-btns rv d3">
+          <a class="btn-fill rose" href="#products" data-t="hero_cta1">Discover Collection</a>
+          <a class="btn-ghost" href="#origins" data-t="hero_cta2">Explore Origins</a>
+        </div>
+      </div>
+      <div class="hero-visual rv d2">
+        <div class="hero-orb-scene" id="heroOrbScene">
+
+          <!-- Ambient glow -->
+          <div class="orb-ambient"></div>
+
+          <!-- Orbit rings -->
+          <div class="orb-ring orb-ring-1"></div>
+          <div class="orb-ring orb-ring-2"></div>
+          <div class="orb-ring orb-ring-3"></div>
+
+          <!-- Circular rotating text -->
+          <div class="orb-label-track">
+            <svg class="orb-label-svg" viewBox="0 0 480 480">
+              <defs>
+                <path id="orbTextPath" d="M 240,240 m -185,0 a 185,185 0 1,1 370,0 a 185,185 0 1,1 -370,0" />
+              </defs>
+              <text>
+                <textPath href="#orbTextPath" startOffset="0%">PREMIUM EXOTIC · HOOFDDORP · TREE-RIPENED · DIRECT FROM
+                  ORIGIN · </textPath>
+              </text>
+            </svg>
+          </div>
+
+          <!-- The main fruit photo orb -->
+          <div class="orb-sphere" id="heroOrbSphere">
+            <!-- Replace src with your own strawberry image path -->
+            <img class="orb-img" id="heroFruitImg" src="images/img.png" alt="Premium Strawberry"
+              onerror="handleOrbImgError(this)">
+            <div class="orb-lens"></div>
+          </div>
+
+          <!-- Floating info badges -->
+          <div class="orb-badge bd-1">
+            <span class="bd-dot" style="background:var(--rose);box-shadow:0 0 8px var(--rose);"></span>
+            Tree-Ripened
+          </div>
+          <div class="orb-badge bd-2">
+            <span class="bd-dot"></span>
+            Cold Chain
+          </div>
+          <div class="orb-badge bd-3">
+            <span class="bd-dot" style="background:#fff;box-shadow:0 0 8px #fff;"></span>
+            48H Delivery
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="scroll-down">
+      <div class="mouse"></div>
+      <span class="scroll-text" data-t="scroll">Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat-item rv"><span class="stat-num"><span class="count" data-n="10000" data-s="K+">0</span></span><span
+        class="text-xs-caps" data-t="s1">Happy Customers</span></div>
+    <div class="stat-item rv d1"><span class="stat-num"><span class="count" data-n="48" data-s="H">0</span></span><span
+        class="text-xs-caps" data-t="s2">Max Delivery</span></div>
+    <div class="stat-item rv d2"><span class="stat-num"><span class="count" data-n="3">0</span></span><span
+        class="text-xs-caps" data-t="s3">Global Origins</span></div>
+    <div class="stat-item rv d3"><span class="stat-num"><span class="count" data-n="100" data-s="%">0</span></span><span
+        class="text-xs-caps" data-t="s4">Quality Guarantee</span></div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee" data-pt="marquee">
+      <span>100% TREE-RIPENED EXOTICS</span>
+      <span>UNBROKEN COLD CHAIN</span>
+      <span>DIRECT FROM ELITE ORCHARDS</span>
+      <span>PREMIUM AMSTERDAM IMPORTER</span>
+      <span>100% TREE-RIPENED EXOTICS</span>
+      <span>UNBROKEN COLD CHAIN</span>
+      <span>DIRECT FROM ELITE ORCHARDS</span>
+      <span>PREMIUM AMSTERDAM IMPORTER</span>
+    </div>
+  </div>
+
+  <!-- Products Collection -->
+  <section id="products" class="sp">
+    <div class="max-w">
+      <div class="text-center">
+        <div class="sec-label center rv" data-t="prod_label">Our Collection</div>
+        <h2 class="sec-h2 rv d1" data-t="prod_h2">Exceptional <em>Flavors</em></h2>
+        <p class="sec-sub rv d2" data-t="prod_sub">Three extraordinary fruits. Three elite origins. Curated for
+          unmatched sweetness, aroma, and presentation.</p>
+      </div>
+
+      <div class="products-bento">
+        <!-- Lychee -->
+        <a href="products.html" class="p-card rv d1">
+          <div class="p-bestseller" data-pt="bestseller">BESTSELLER 👑</div>
+          <div class="p-tag"
+            style="background: rgba(195,60,84,0.15); border-color: rgba(195,60,84,0.3); color: #FF7A95;">🇨🇳 China
+          </div>
+          <div class="p-img-wrap">
+            <img src="images/imgpro1.png" alt="Lychee" onerror="this.style.display='none'">
+            <div class="p-emoji"></div>
+          </div>
+          <div class="p-body">
+            <h3 class="p-name"><em style="color:var(--rose)">Lychee</em></h3>
+            <p class="p-desc" data-t="lychee_desc">Juicy, fragrant lychees from the orchards of southern China.
+              Unmatched sweetness with a floral finish.</p>
+            <div class="p-footer">
+              <div class="p-price"><small data-t="per_500g">from 500g</small></div>
+              <button class="btn-add" onclick="event.preventDefault(); quickAdd('lychee')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+
+        <!-- Mango -->
+        <a href="product.html?id=mango" class="p-card rv d2">
+          <div class="p-tag"
+            style="background: rgba(240,136,60,0.15); border-color: rgba(240,136,60,0.3); color: #F0883C;">🇧🇷 Brazil
+          </div>
+          <div class="p-img-wrap">
+            <img src="images/mango.png" alt="Mango" onerror="this.style.display='none'">
+            <div class="p-emoji"></div>
+          </div>
+          <div class="p-body">
+            <h3 class="p-name"><em style="color:#F0883C; font-style:italic;">Mango</em></h3>
+            <p class="p-desc" data-t="mango_desc">Sun-kissed, buttery mangoes from the São Francisco Valley. Naturally
+              tree-ripened, explosively sweet.</p>
+            <div class="p-footer">
+              <div class="p-price"><small data-t="per_1kg">from 1 kg</small></div>
+              <button class="btn-add" onclick="event.preventDefault(); quickAdd('mango')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+
+        <!-- Strawberry -->
+        <a href="product.html?id=strawberry" class="p-card rv d3">
+          <div class="p-tag"
+            style="background: rgba(193,18,31,0.15); border-color: rgba(193,18,31,0.3); color: #FF4D5A;">🇧🇪 Belgium
+          </div>
+          <div class="p-img-wrap">
+            <img src="images/strawberries1.webp" alt="Strawberry" onerror="this.style.display='none'">
+            <div class="p-emoji"></div>
+          </div>
+          <div class="p-body">
+            <h3 class="p-name"><em style="color:#FF4D5A; font-style:italic;">Strawberry</em></h3>
+            <p class="p-desc" data-t="berry_desc">Belgian strawberries from Wépion — the world's strawberry capital. EU
+              certified origin, explosive flavor.</p>
+            <div class="p-footer">
+              <div class="p-price"><small data-t="per_400g">from 400g</small></div>
+              <button class="btn-add" onclick="event.preventDefault(); quickAdd('strawberry')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+
+        <!-- Crown Melon -->
+        <a href="product.html?id=crown_melon" class="p-card rv d1">
+          <div class="p-bestseller" data-pt="vip_exc">VIP EXCLUSIVE 👑</div>
+          <div class="p-tag"
+            style="background: rgba(169,207,165,0.15); border-color: rgba(169,207,165,0.3); color: #A9CFA5;">🇯🇵 Japan
+          </div>
+          <div class="p-img-wrap">
+            <img src="images/crown_melon2.jpg" alt="Crown Melon" onerror="this.style.display='none'">
+            <div class="p-emoji"></div>
+          </div>
+          <div class="p-body">
+            <h3 class="p-name"><em style="color:#A9CFA5">Crown Melon</em></h3>
+            <p class="p-desc" data-pt="cm_desc">The Emperor of Fruit from Shizuoka, Japan. Mesmerizing musk flavor and
+              melt-away texture.</p>
+            <div class="p-footer">
+              <div class="p-price"><small data-pt="per_box">per box</small></div>
+              <button class="btn-add" onclick="event.preventDefault(); quickAdd('crown_melon')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+
+        <!-- White Strawberry -->
+        <a href="product.html?id=white_strawberry" class="p-card rv d2">
+          <div class="p-tag"
+            style="background: rgba(229,222,216,0.15); border-color: rgba(229,222,216,0.3); color: #E5DED8;">🇯🇵 Japan
+          </div>
+          <div class="p-img-wrap">
+            <img src="images/png.png" alt="White Strawberry" onerror="this.style.display='none'">
+            <div class="p-emoji"></div>
+          </div>
+          <div class="p-body">
+            <h3 class="p-name"><em style="color:#E5DED8">White Jewel</em></h3>
+            <p class="p-desc" data-pt="ws_desc">The Phantom Berry. Cultivated in extreme darkness to develop intense
+              sweetness while remaining pure white.</p>
+            <div class="p-footer">
+              <div class="p-price"><small data-pt="per_box_ws">gift box</small></div>
+              <button class="btn-add" onclick="event.preventDefault(); quickAdd('white_strawberry')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+
+        <!-- Yellow Pitaya -->
+        <a href="product.html?id=pitaya" class="p-card rv d3">
+          <div class="p-tag"
+            style="background: rgba(236,181,58,0.15); border-color: rgba(236,181,58,0.3); color: #ECB53A;">🇪🇨 Ecuador
+          </div>
+          <div class="p-img-wrap">
+            <img src="images/cc.png" alt="Yellow Pitaya" onerror="this.style.display='none'">
+            <div class="p-emoji"></div>
+          </div>
+          <div class="p-body">
+            <h3 class="p-name"><em style="color:#ECB53A">Yellow Pitaya</em></h3>
+            <p class="p-desc" data-pt="yp_desc">The Honey Dragon from Palora. Renowned for its intense, honey-like
+              sweetness and refreshing crunch.</p>
+            <div class="p-footer">
+              <div class="p-price"><small data-pt="per_2pcs">for 2 pcs</small></div>
+              <button class="btn-add" onclick="event.preventDefault(); quickAdd('pitaya')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origins Story (Split Museum) -->
+  <section id="origins" class="origin-section">
+    <div class="split-layout">
+      <!-- Sticky Left Panel -->
+      <div class="split-left">
+        <div class="sec-label rv" data-t="nav_origins">The Journey</div>
+        <h2 class="sec-h2 rv d1" style="font-size: 64px; margin-bottom: 24px;" data-pt="split_ttl">Farm
+          to<br><em>Door</em></h2>
+        <p class="sec-sub rv d2" style="max-width: 320px; margin: 0; text-align: left;" data-pt="split_sub">
+          We curate the world's most exceptional fruits from elite orchards, bringing a taste of untamed luxury directly
+          to you.
+        </p>
+      </div>
+
+      <!-- Scrolling Right Panel -->
+      <div class="split-right">
+        <!-- Lychee -->
+        <div class="split-card rv">
+          <div class="sc-img-wrap">
+            <img src="images/lychee-origin.jpg" alt="China Orchard" onerror="this.style.display='none'">
+          </div>
+          <div class="o-country">Guangdong, China 🇨🇳</div>
+          <h3 class="o-title" data-pt="ly_c_ttl">Where <em>Lychee</em> Was Born</h3>
+          <p class="o-p" data-pt="ly_orig">For over 2,000 years, the orchards of Guangdong have produced the world's
+            most fragrant lychees. We partner directly with family farmers who harvest each fruit by hand at perfect
+            ripeness.</p>
+          <div class="o-stats">
+            <div>
+              <div class="os-val">2000+</div>
+              <div class="os-lbl" data-pt="years_c">Years cultivated</div>
+            </div>
+            <div>
+              <div class="os-val">36hr</div>
+              <div class="os-lbl" data-pt="farm_d">Farm to door</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mango -->
+        <div class="split-card rv d1">
+          <div class="sc-img-wrap">
+            <img src="images/mango-origin.jpg" alt="Brazil Farm" onerror="this.style.display='none'">
+          </div>
+          <div class="o-country">São Francisco, Brazil 🇧🇷</div>
+          <h3 class="o-title" data-pt="ma_c_ttl">Brazil's <em>Golden</em> Treasure</h3>
+          <p class="o-p" data-pt="ma_orig">Intense sun, warm nights, mineral-rich soil — the São Francisco Valley
+            creates mangoes of extraordinary sweetness. 100% naturally tree-ripened.</p>
+          <div class="o-stats">
+            <div>
+              <div class="os-val">320</div>
+              <div class="os-lbl" data-pt="sunny_d">Sunny days/year</div>
+            </div>
+            <div>
+              <div class="os-val">100%</div>
+              <div class="os-lbl" data-pt="nat_rip">Natural ripening</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crown Melon -->
+        <div class="split-card rv d2">
+          <div class="sc-img-wrap">
+            <img src="images/crown_melon-origin.jpg" alt="Japan Greenhouse" onerror="this.style.display='none'">
+          </div>
+          <div class="o-country">Shizuoka, Japan 🇯🇵</div>
+          <h3 class="o-title" data-pt="cm_c_ttl">The <em>Emperor's</em> Orchard</h3>
+          <p class="o-p" data-pt="cm_orig">Meticulous artisanship defined. Only one melon is allowed to grow per vine,
+            absorbing all the nutrients to achieve a mesmerizing musk flavor and melt-away texture.</p>
+          <div class="o-stats">
+            <div>
+              <div class="os-val">1</div>
+              <div class="os-lbl" data-pt="per_vine">Melon per vine</div>
+            </div>
+            <div>
+              <div class="os-val">100%</div>
+              <div class="os-lbl" data-pt="hand_c">Hand raised</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testi-section sp">
+    <div class="max-w">
+      <div class="text-center">
+        <div class="sec-label center rv" data-pt="testi_lbl">Voices of the Atelier</div>
+        <h2 class="sec-h2 rv d1" data-pt="testi_h2">Unmatched <em>Quality</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="t-card rv d1">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote" data-pt="t1_q">"The Shizuoka Crown Melon is an absolute revelation. We feature it
+            exclusively on our tasting menu. The delivery is impeccable and the cold chain is flawlessly maintained."
+          </p>
+          <div class="t-author">Bastiaan R.</div>
+          <div class="t-role" data-pt="t1_r">Executive Chef, Amsterdam</div>
+        </div>
+        <div class="t-card rv d2">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote" data-pt="t2_q">"Lychee Fruit BV has completely redefined exotic fruit imports in Europe.
+            The White Jewel strawberries arrived incredibly fresh, carrying an aroma that filled the entire kitchen."
+          </p>
+          <div class="t-author">Elena V.</div>
+          <div class="t-role" data-pt="t2_r">Luxury Event Coordinator</div>
+        </div>
+        <div class="t-card rv d3">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote" data-pt="t3_q">"I order the Brazilian mangoes weekly for my family. The quality is simply
+            unparalleled compared to anything else available in the Netherlands. Truly a premium service."</p>
+          <div class="t-author">Thomas H.</div>
+          <div class="t-role" data-pt="t3_r">Private Client</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section sp">
+    <div class="max-w">
+      <div class="text-center">
+        <div class="sec-label center rv" data-pt="faq_lbl">Curiosities</div>
+        <h2 class="sec-h2 rv d1" data-pt="faq_h2">Frequently <em>Asked</em></h2>
+      </div>
+      <div class="faq-list rv d2">
+        <div class="faq-item">
+          <button class="faq-btn" data-pt="fq1_q">How do you maintain the cold chain? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-content" data-pt="fq1_a">
+            <p>From the moment of harvest in Asia or South America, our fruits are immediately placed in precise
+              temperature-controlled environments. They are flown directly via air freight and delivered to you in our
+              custom refrigerated vans, ensuring zero temperature fluctuation.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" data-pt="fq2_q">Do you deliver outside of Hoofddorp? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-content" data-pt="fq2_a">
+            <p>Yes. While we are headquartered in Hoofddorp offering same-day courier service, we ship our premium
+              fruits across the entire Netherlands and Belgium using express overnight refrigerated logistics.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" data-pt="fq3_q">Can I order for wholesale or restaurants? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-content" data-pt="fq3_a">
+            <p>Absolutely. We currently partner with several Michelin-starred restaurants and luxury hotels. Please use
+              the Concierge Request form below to establish a B2B relationship.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" data-pt="fq4_q">What is the shelf life of your exotic fruits? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-content" data-pt="fq4_a">
+            <p>Because our fruits are perfectly tree-ripened and flown in directly, they are meant to be consumed within
+              3 to 5 days of delivery. We always recommend storing them immediately in our bespoke packaging in a cool
+              environment.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" data-pt="fq5_q">Do you use artificial ripening agents? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-content" data-pt="fq5_a">
+            <p>Never. Every single fruit imported by Lychee Fruit BV is 100% naturally tree-ripened. We refuse the use
+              of ethylene gas or any artificial maturity-inducing techniques.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" data-pt="fq6_q">How can I track my cold-chain shipment? <span
+              class="faq-icon">+</span></button>
+          <div class="faq-content" data-pt="fq6_a">
+            <p>Once your order is dispatched, you will receive a VIP tracking link that provides real-time updates on
+              your courier's location as well as the current thermal status of your package.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP Concierge -->
+  <section id="contact" class="vip-concierge-section sp">
+    <div class="vip-bg-glow"></div>
+    <div class="max-w">
+      <div class="text-center" style="margin-bottom: 80px;">
+        <div class="sec-label center rv" data-t="contact_label">The Concierge</div>
+        <h2 class="sec-h2 rv d1" style="font-size: clamp(48px, 6vw, 80px);">At Your <em>Service</em></h2>
+        <p class="sec-sub rv d2" style="margin: 0 auto; max-width: 500px;" data-t="contact_sub">Whether you are a
+          private collector or an executive chef, our concierge team is available to assist you with bespoke requests.
+        </p>
+      </div>
+
+      <div class="vip-layout rv d3">
+        <!-- Unified Premium Card -->
+        <div class="vip-grand-card mag-spot">
+          <!-- Glass Layer -->
+          <div class="vip-glass-panel">
+            <div class="vip-contact-methods">
+              <a href="https://wa.me/31620081982" class="vip-badge">
+                <span class="vb-icon">💬</span>
+                <div class="vb-txt">
+                  <span class="vb-lbl">Direct Message</span>
+                  <span class="vb-val">+31 6 200 81 982</span>
+                </div>
+              </a>
+              <a href="mailto:info@lycheefruit.nl" class="vip-badge">
+                <span class="vb-icon">✉️</span>
+                <div class="vb-txt">
+                  <span class="vb-lbl">Email Inquiry</span>
+                  <span class="vb-val">info@lycheefruit.nl</span>
+                </div>
+              </a>
+              <div class="vip-badge" style="pointer-events: none;">
+                <span class="vb-icon">🏛️</span>
+                <div class="vb-txt">
+                  <span class="vb-lbl">Headquarters</span>
+                  <span class="vb-val">Leeghwaterstraat 87<br>2132SR Hoofddorp</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vip-form-wrapper">
+              <form onsubmit="handleVipSubmit(event)" class="vip-form">
+                <div class="v-row">
+                  <div class="v-input-group">
+                    <input type="text" id="v_name" required placeholder=" ">
+                    <label for="v_name">Full Name</label>
+                    <div class="v-line"></div>
+                  </div>
+                  <div class="v-input-group">
+                    <input type="email" id="v_email" required placeholder=" ">
+                    <label for="v_email">Email Address</label>
+                    <div class="v-line"></div>
+                  </div>
+                </div>
+                <div class="v-input-group">
+                  <select id="v_type" required>
+                    <option value="" disabled selected hidden></option>
+                    <option value="private">Private VIP Order</option>
+                    <option value="wholesale">Wholesale / B2B</option>
+                    <option value="events">Event Catering</option>
+                    <option value="other">Other Inquiry</option>
+                  </select>
+                  <label for="v_type" data-pt="v_t">Inquiry Type</label>
+                  <div class="v-line"></div>
+                </div>
+                <div class="v-input-group" style="margin-top: 24px;">
+                  <textarea id="v_msg" required placeholder=" "></textarea>
+                  <label for="v_msg" data-pt="v_m">How may we assist you?</label>
+                  <div class="v-line"></div>
+                </div>
+                <button class="vip-submit-btn" data-pt="v_btn">
+                  <span>Send Confidential Request</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="v-arrow">
+                    <path d="M5 12h14M12 5l7 7-7 7" stroke="var(--bg)" stroke-width="1.5" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="f-info">
+      <h3 class="sec-label" style="justify-content: flex-start; margin-bottom: 24px; color: var(--gold);">Pearl Atelier</h3>
+      <p class="f-info-sub" data-t="f_vision">
+        We source the world’s most exclusive Lychee fruit from elite orchards, 
+        bringing a taste of untamed luxury and refined sweetness to Hoofddorp and beyond.
+      </p>
+      <form class="f-news-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="nl-email" placeholder="Join our private circle" data-t="f_newsletter_ph" required>
+        <button class="btn-fill rose">Join</button>
+      </form>
+    </div>
+    <div class="f-actions-col">
+      <div class="f-links-row">
+        <a href="index.html" data-t="f_home">Home</a>
+        <a href="products.html" data-t="nav_products">Collection</a>
+        <a href="about.html" data-t="nav_about">Atelier</a>
+        <a href="shipping.html" data-t="f_shipping">Logistics</a>
+        <a href="privacy.html" data-t="f_privacy">Privacy</a>
+        <a href="contact.html" data-t="nav_contact">Contact</a>
+      </div>
+      <div class="f-socials">
+        <a class="f-soc" href="https://wa.me/31620081982" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+        <a class="f-soc" href="mailto:info@lycheefruit.nl" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </div>
+      <div class="f-copy-wrap">
+        Leeghwaterstraat 87, 2132SR Hoofddorp<br>
+        © 2025 Lychee Fruit BV · KVK: 96505664
+      </div>
+    </div>
+  </div>
+  <div class="monumental-text">Lychee <em>Fruit</em> BV</div>
+</footer>
+
+  <script>
+    const PAGE_TRANSLATIONS = {
+      en: {
+        marquee: "<span>100% TREE-RIPENED EXOTICS</span><span>UNBROKEN COLD CHAIN</span><span>DIRECT FROM ELITE ORCHARDS</span><span>PREMIUM HOOFDDORP IMPORTER</span><span>100% TREE-RIPENED EXOTICS</span><span>UNBROKEN COLD CHAIN</span><span>DIRECT FROM ELITE ORCHARDS</span><span>PREMIUM HOOFDDORP IMPORTER</span>",
+        bestseller: "BESTSELLER 👑", vip_exc: "VIP EXCLUSIVE 👑", split_ttl: "Farm to<br><em>Door</em>", split_sub: "We curate the world's most exceptional fruits from elite orchards, bringing a taste of untamed luxury directly to you.",
+        ly_orig: "For over 2,000 years, the orchards of Guangdong have produced the world's most fragrant lychees. We partner directly with family farmers who harvest each fruit by hand at perfect ripeness.",
+        ly_c_ttl: "Where <em>Lychee</em> Was Born", ma_orig: "Intense sun, warm nights, mineral-rich soil — the São Francisco Valley creates mangoes of extraordinary sweetness. 100% naturally tree-ripened.",
+        ma_c_ttl: "Brazil's <em>Golden</em> Treasure", cm_orig: "Meticulous artisanship defined. Only one melon is allowed to grow per vine, absorbing all the nutrients to achieve a mesmerizing musk flavor and melt-away texture.",
+        cm_c_ttl: "The <em>Emperor's</em> Orchard", years_c: "Years cultivated", farm_d: "Farm to door", sunny_d: "Sunny days/year", nat_rip: "Natural ripening",
+        per_vine: "Melon per vine", hand_c: "Hand raised", testi_lbl: "Voices of the Atelier", testi_h2: "Unmatched <em>Quality</em>",
+        t1_q: "\"The Shizuoka Crown Melon is an absolute revelation. We feature it exclusively on our tasting menu. The delivery is impeccable and the cold chain is flawlessly maintained.\"", t1_r: "Executive Chef, Hoofddorp",
+        t2_q: "\"Lychee Fruit BV has completely redefined exotic fruit imports in Europe. The White Jewel strawberries arrived incredibly fresh, carrying an aroma that filled the entire kitchen.\"", t2_r: "Luxury Event Coordinator",
+        t3_q: "\"I order the Brazilian mangoes weekly for my family. The quality is simply unparalleled compared to anything else available in the Netherlands. Truly a premium service.\"", t3_r: "Private Client",
+        fq4_q: "What is the shelf life of your exotic fruits? <span class=\"faq-icon\">+</span>", fq4_a: "<p>Because our fruits are perfectly tree-ripened and flown in directly, they are meant to be consumed within 3 to 5 days of delivery. We always recommend storing them immediately in our bespoke packaging in a cool environment.</p>",
+        fq5_q: "Do you use artificial ripening agents? <span class=\"faq-icon\">+</span>", fq5_a: "<p>Never. Every single fruit imported by Lychee Fruit BV is 100% naturally tree-ripened. We refuse the use of ethylene gas or any artificial maturity-inducing techniques.</p>",
+        fq6_q: "How can I track my cold-chain shipment? <span class=\"faq-icon\">+</span>", fq6_a: "<p>Once your order is dispatched, you will receive a VIP tracking link that provides real-time updates on your courier's location as well as the current thermal status of your package.</p>",
+        c_lbl: "Direct Message", c_em: "Email Inquiry", c_hq: "Headquarters", v_n: "Full Name", v_e: "Email Address", v_t: "Inquiry Type",
+        v_o_1: "Private VIP Order", v_o_2: "Wholesale / B2B", v_o_3: "Event Catering", v_o_4: "Other Inquiry",
+        v_m: "How may we assist you?", v_btn: "<span>Send Confidential Request</span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"v-arrow\"><path d=\"M5 12h14M12 5l7 7-7 7\" stroke=\"var(--bg)\" stroke-width=\"1.5\"/></svg>"
+      },
+      nl: {
+        marquee: "<span>100% BOOMGERIJPT EXOTISCH</span><span>ONONDERBROKEN KOELKETEN</span><span>DIRECT VAN ELITE BOOMGAARDEN</span><span>PREMIUM HOOFDDORPSE IMPORTEUR</span><span>100% BOOMGERIJPT EXOTISCH</span><span>ONONDERBROKEN KOELKETEN</span><span>DIRECT VAN ELITE BOOMGAARDEN</span><span>PREMIUM HOOFDDORPSE IMPORTEUR</span>",
+        bestseller: "BESTSELLER 👑", vip_exc: "VIP EXCLUSIEF 👑", split_ttl: "Van de Boerderij<br><em>Tot de Deur</em>", split_sub: "Wij selecteren de meest uitzonderlijke vruchten uit de beste boomgaarden, en brengen ongetemde luxe direct naar u.",
+        ly_orig: "Al meer dan 2.000 jaar produceren de boomgaarden van Guangdong 's werelds meest geurige lychees. We werken rechtstreeks samen met familieboeren die met de hand oogsten.",
+        ly_c_ttl: "De Oorsprong van <em>Lychee</em>", ma_orig: "Intense zon, warme nachten, mineraalrijke grond — de São Francisco-vallei creëert mango's van uitzonderlijke zoetheid. 100% natuurlijk boomgerijpt.",
+        ma_c_ttl: "Brazilië's <em>Gouden</em> Schat", cm_orig: "Er mag slechts één meloen per wijnstok groeien, die alle voedingsstoffen absorbeert om een betoverende smaak en heerlijke textuur te bereiken.",
+        cm_c_ttl: "De Keizer's <em>Boomgaard</em>", years_c: "Jaren verbouwd", farm_d: "Boerderij tot deur", sunny_d: "Zonnige dagen/jaar", nat_rip: "Natuurlijke rijping",
+        per_vine: "Meloen per rank", hand_c: "Handmatig verbouwd", testi_lbl: "Stemmen van het Atelier", testi_h2: "Ongeëvenaarde <em>Kwaliteit</em>",
+        t1_q: "\"De Shizuoka Crown Melon is een absolute openbaring. We hebben hem exclusief op ons proefmenu staan. De levering is onberispelijk.\"", t1_r: "Chef-Kok, Hoofddorp",
+        t2_q: "\"Lychee Fruit BV heeft de import van exotisch fruit in Europa opnieuw gedefinieerd. De White Jewel aardbeien kwamen ongelooflijk vers aan.\"", t2_r: "Luxe Event Coördinator",
+        t3_q: "\"Ik bestel de Braziliaanse mango's wekelijks. De kwaliteit is domweg ongeëvenaard vergeleken met al het andere in Nederland. Werkelijk een premium service.\"", t3_r: "Particuliere Klant",
+        faq_lbl: "Curiosa", faq_h2: "Veelgestelde <em>Vragen</em>",
+        fq1_q: "Hoe onderhouden jullie de koelketen? <span class=\"faq-icon\">+</span>", fq1_a: "<p>Vanaf het moment van oogsten worden onze vruchten direct in nauwkeurig gekoelde faciliteiten geplaatst en per luchtvracht getransporteerd.</p>",
+        fq2_q: "Leveren jullie ook buiten Hoofddorp? <span class=\"faq-icon\">+</span>", fq2_a: "<p>Ja. Hoewel ons hoofdkantoor zich in Hoofddorp bevindt, verzenden we met gekoelde expresdiensten door heel Nederland en België.</p>",
+        fq3_q: "Kan ik bestellen voor restaurants of groothandel? <span class=\"faq-icon\">+</span>", fq3_a: "<p>Zeker. We werken momenteel samen met diverse Michelin-sterrenrestaurants en luxe hotels. Gebruik alstublieft het Concierge-formulier.</p>",
+        fq4_q: "Wat is de houdbaarheid van jullie fruit? <span class=\"faq-icon\">+</span>", fq4_a: "<p>Omdat onze vruchten perfect boomgerijpt zijn, dienen ze binnen 3 tot 5 dagen te worden geconsumeerd. Direct koel opslaan is cruciaal.</p>",
+        fq5_q: "Gebruiken jullie kunstmatige rijpingsmiddelen? <span class=\"faq-icon\">+</span>", fq5_a: "<p>Nooit. Elk stuk fruit dat Lychee Fruit BV importeert is 100% natuurlijk aan de boom gerijpt. We gebruiken geen ethyleengas.</p>",
+        fq6_q: "Hoe kan ik mijn zending volgen? <span class=\"faq-icon\">+</span>", fq6_a: "<p>Zodra uw bestelling is verzonden, ontvangt u een VIP-trackinglink met real-time locatie- en temperatuurupdates.</p>",
+        c_lbl: "Direct Bericht", c_em: "E-mail Aanvraag", c_hq: "Hoofdkantoor", v_n: "Volledige Naam", v_e: "E-mailadres", v_t: "Type Aanvraag",
+        v_o_1: "Particuliere VIP Bestelling", v_o_2: "Groothandel / B2B", v_o_3: "Evenementen", v_o_4: "Overige",
+        v_m: "Hoe kunnen wij u van dienst zijn?", v_btn: "<span>Verstuur Vertrouwelijk Verzoek</span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"v-arrow\"><path d=\"M5 12h14M12 5l7 7-7 7\" stroke=\"var(--bg)\" stroke-width=\"1.5\"/></svg>"
+      }
+    };
+  </script>
+  <script src="shared.js"></script>
+  <script>
+    // Hero visual cycle
+    const fruits = [
+      document.getElementById('hf0'), document.getElementById('hf1'), document.getElementById('hf2'),
+      document.getElementById('hf3'), document.getElementById('hf4'), document.getElementById('hf5')
+    ];
+    let fIdx = 0;
+    setInterval(() => {
+      fruits[fIdx].classList.remove('show');
+      fIdx = (fIdx + 1) % fruits.length;
+      fruits[fIdx].classList.add('show');
+    }, 4000);
+
+    // Quick Add Handler
+    function quickAdd(id) {
+      if (typeof addToCart === 'function') {
+        const p = PRODUCTS[id];
+        addToCart({ id: p.id, name: p.name, emoji: p.emoji, size: p.sizes[0].label, img: p.img });
+      }
+    }
+
+    // Hero Canvas Particles
+    (function () {
+      const c = document.getElementById('hero-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let W, H;
+      function rs() { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; }
+      rs(); window.addEventListener('resize', rs);
+      const cols = ['rgba(195,60,84,', 'rgba(212,175,55,', 'rgba(245,237,224,']; /* rose, gold, cream */
+      const pts = Array.from({ length: 60 }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + 0.5,
+        dx: (Math.random() - .5) * .3, dy: (Math.random() - .5) * .3 - .1,
+        a: Math.random() * .3 + .05, c: cols[Math.floor(Math.random() * 3)]
+      }));
+      (function draw() {
+        ctx.clearRect(0, 0, W, H);
+        pts.forEach(p => {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.c + p.a + ')'; ctx.fill();
+          p.x += p.dx; p.y += p.dy;
+          if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5; if (p.y < -5) p.y = H + 8;
+        });
+        requestAnimationFrame(draw);
+      })();
+    })();
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const isActive = btn.classList.contains('active');
+        document.querySelectorAll('.faq-btn').forEach(b => {
+          b.classList.remove('active');
+          if (b.nextElementSibling) b.nextElementSibling.style.maxHeight = null;
+        });
+        if (!isActive) {
+          btn.classList.add('active');
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      });
+    });
+
+    // ── HERO ORB IMAGE FALLBACK ────────────────
+    function handleOrbImgError(img) {
+      img.style.display = 'none';
+      const sphere = img.parentElement;
+      sphere.style.background = 'radial-gradient(circle at 40% 35%, #e85577 0%, #8B1A2F 55%, #1e040c 100%)';
+      const fallback = document.createElement('div');
+      fallback.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;pointer-events:none;';
+      fallback.textContent = '🍓';
+      sphere.appendChild(fallback);
+    }
+
+    // ── HERO ORB 3D PARALLAX ───────────────────
+    (function () {
+      const scene = document.getElementById('heroOrbScene');
+      if (!scene) return;
+      const isMobile = () => window.innerWidth <= 768;
+      document.addEventListener('mousemove', (e) => {
+        if (isMobile()) return;
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        const rx = ((e.clientY - cy) / cy) * -10;
+        const ry = ((e.clientX - cx) / cx) * 10;
+        scene.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      document.addEventListener('mouseleave', () => {
+        scene.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+      });
+    })();
+
+  </script>
+</body>
+
+</html>

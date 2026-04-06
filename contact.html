@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lychee Fruit BV — Contact | Hoofddorp</title>
+    <meta name="description"
+        content="Get in touch with Lychee Fruit BV. Direct contact for premium orders, partnerships, media inquiries, and more. Based in Hoofddorp, Netherlands.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ══════════════════════════════════════════════
+       CONTACT PAGE — THE DIRECT LINE
+    ══════════════════════════════════════════════ */
+
+        /* ── Hero ── */
+        .ctc-hero {
+            padding: 200px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ctc-hero-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 80px;
+        }
+
+        .ctc-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s ease forwards;
+        }
+
+        .ctc-label::before,
+        .ctc-label::after {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.5;
+        }
+
+        .ctc-title {
+            font-family: var(--font-serif);
+            font-size: clamp(56px, 7vw, 120px);
+            font-weight: 300;
+            letter-spacing: -3px;
+            line-height: 0.88;
+            color: var(--cream);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.3s ease forwards;
+        }
+
+        .ctc-title em {
+            font-style: italic;
+            color: var(--rose);
+        }
+
+        .ctc-desc {
+            font-size: 17px;
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 520px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.45s ease forwards;
+        }
+
+        /* Decorative floating orb */
+        .ctc-orb {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 49, 90, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ── Main Split Grid ── */
+        .ctc-main {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 80px 160px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* ── LEFT: The Atelier Details ── */
+        .ctc-info {
+            position: sticky;
+            top: 120px;
+        }
+
+        .ctc-info-section {
+            margin-bottom: 56px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .ctc-info-section.on {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ctc-info-section:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .ctc-info-section:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        .ctc-info-section:nth-child(4) {
+            transition-delay: 0.3s;
+        }
+
+        .ctc-info-section:nth-child(5) {
+            transition-delay: 0.4s;
+        }
+
+        .ctc-info-label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ctc-info-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .ctc-info-value {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1.4;
+            letter-spacing: -0.5px;
+        }
+
+        .ctc-info-value a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .ctc-info-value a:hover {
+            color: var(--gold);
+        }
+
+        .ctc-info-sub {
+            font-size: 13px;
+            color: var(--muted2);
+            letter-spacing: 1px;
+            margin-top: 6px;
+            font-family: var(--font-mono);
+        }
+
+        /* ── Channel Cards ── */
+        .ctc-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 56px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s 0.15s ease, transform 0.7s 0.15s ease;
+        }
+
+        .ctc-channels.on {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ctc-ch-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(18, 12, 36, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            text-decoration: none;
+            transition: border-color 0.3s, background 0.3s, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            cursor: pointer;
+        }
+
+        .ctc-ch-card:hover {
+            border-color: rgba(232, 49, 90, 0.3);
+            background: rgba(18, 12, 36, 0.7);
+            transform: translateX(8px);
+        }
+
+        .ctc-ch-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ctc-ch-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .ctc-ch-icon.email {
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--gold);
+        }
+
+        .ctc-ch-icon.whatsapp {
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+        }
+
+        .ctc-ch-icon.insta {
+            background: rgba(232, 49, 90, 0.1);
+            color: var(--rose);
+        }
+
+        .ctc-ch-icon.phone {
+            background: rgba(109, 40, 217, 0.12);
+            color: #8B5CF6;
+        }
+
+        .ctc-ch-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ctc-ch-name {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted2);
+            margin-bottom: 4px;
+        }
+
+        .ctc-ch-val {
+            font-size: 15px;
+            color: var(--cream);
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ctc-ch-arr {
+            color: var(--muted2);
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: opacity 0.3s, transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .ctc-ch-card:hover .ctc-ch-arr {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ── Hours Badge ── */
+        .ctc-hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .ctc-hour-cell {
+            background: rgba(18, 12, 36, 0.4);
+            padding: 18px 20px;
+        }
+
+        .ctc-hour-day {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted2);
+            margin-bottom: 6px;
+        }
+
+        .ctc-hour-time {
+            font-size: 15px;
+            color: var(--cream);
+            font-weight: 300;
+        }
+
+        .ctc-hour-cell.closed .ctc-hour-time {
+            color: rgba(245, 237, 224, 0.2);
+        }
+
+        /* ── RIGHT: The Form ── */
+        .ctc-form-wrap {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s 0.2s ease, transform 0.8s 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .ctc-form-wrap.on {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ctc-form-glass {
+            background: rgba(18, 12, 36, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 56px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ctc-form-glass::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .ctc-form-title {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .ctc-form-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--muted2);
+            text-transform: uppercase;
+            margin-bottom: 48px;
+        }
+
+        /* Floating label fields */
+        .ctc-field {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .ctc-field label {
+            position: absolute;
+            top: 16px;
+            left: 0;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted2);
+            pointer-events: none;
+            transition: top 0.3s, font-size 0.3s, color 0.3s;
+        }
+
+        .ctc-field input,
+        .ctc-field textarea,
+        .ctc-field select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(245, 237, 224, 0.1);
+            padding: 16px 0 12px;
+            color: var(--cream);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 300;
+            outline: none;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+
+        .ctc-field select {
+            cursor: pointer;
+        }
+
+        .ctc-field select option {
+            background: #07060D;
+            color: var(--cream);
+        }
+
+        .ctc-field textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .ctc-field input:focus,
+        .ctc-field textarea:focus,
+        .ctc-field select:focus {
+            border-bottom-color: var(--gold);
+        }
+
+        .ctc-field input:focus+label,
+        .ctc-field input:not(:placeholder-shown)+label,
+        .ctc-field textarea:focus+label,
+        .ctc-field textarea:not(:placeholder-shown)+label,
+        .ctc-field select:focus+label,
+        .ctc-field select:valid+label {
+            top: -8px;
+            font-size: 9px;
+            color: var(--gold);
+        }
+
+        .ctc-field input::placeholder,
+        .ctc-field textarea::placeholder {
+            color: transparent;
+        }
+
+        /* Field underline animation */
+        .ctc-field-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 1px;
+            width: 0;
+            background: var(--gold);
+            transition: width 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .ctc-field input:focus~.ctc-field-line,
+        .ctc-field textarea:focus~.ctc-field-line,
+        .ctc-field select:focus~.ctc-field-line {
+            width: 100%;
+        }
+
+        .ctc-field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Subject chips */
+        .ctc-subject-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .ctc-chip {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(245, 237, 224, 0.1);
+            color: var(--muted2);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .ctc-chip:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            color: var(--cream);
+        }
+
+        .ctc-chip.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .ctc-chip-label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted2);
+            margin-bottom: 12px;
+        }
+
+        /* Submit CTA */
+        .ctc-submit {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .ctc-btn-send {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--rose);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 18px 40px;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ctc-btn-send::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .ctc-btn-send:hover::before {
+            opacity: 1;
+        }
+
+        .ctc-btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px rgba(232, 49, 90, 0.4);
+        }
+
+        .ctc-btn-send:active {
+            transform: translateY(0);
+        }
+
+        .ctc-btn-send svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+
+        .ctc-btn-send:hover svg {
+            transform: translateX(4px);
+        }
+
+        .ctc-send-note {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--muted2);
+        }
+
+        /* ── Success state ── */
+        .ctc-success {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .ctc-success.show {
+            display: block;
+        }
+
+        .ctc-success-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+        }
+
+        .ctc-success-title {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 12px;
+        }
+
+        .ctc-success-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--muted2);
+        }
+
+        /* ── Map Strip ── */
+        .ctc-map-strip {
+            border-top: 1px solid var(--border);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ctc-map-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .ctc-map-left {}
+
+        .ctc-map-label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ctc-map-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .ctc-map-address {
+            font-family: var(--font-serif);
+            font-size: clamp(32px, 3.5vw, 52px);
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 24px;
+        }
+
+        .ctc-map-address em {
+            font-style: italic;
+            color: var(--rose);
+        }
+
+        .ctc-map-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ctc-map-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--muted2);
+        }
+
+        .ctc-map-meta-row svg {
+            width: 14px;
+            height: 14px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* Map Frame */
+        .ctc-map-frame {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 4/3;
+            position: relative;
+            background: rgba(18, 12, 36, 0.5);
+        }
+
+        .ctc-map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(0.85) sepia(0.4) hue-rotate(170deg) saturate(1.2);
+            opacity: 0.85;
+        }
+
+        .ctc-map-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            pointer-events: none;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+
+        /* ════ RESPONSIVE ════ */
+        @media (max-width: 1024px) {
+
+            .ctc-hero-inner,
+            .ctc-main,
+            .ctc-map-inner {
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+
+            .ctc-main {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .ctc-info {
+                position: static;
+            }
+
+            .ctc-map-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .ctc-map-frame {
+                aspect-ratio: 16/9;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ctc-hero {
+                padding: 160px 0 80px;
+            }
+
+            .ctc-hero-inner,
+            .ctc-main,
+            .ctc-map-inner {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .ctc-title {
+                font-size: clamp(52px, 12vw, 80px);
+            }
+
+            .ctc-main {
+                padding-bottom: 100px;
+                gap: 48px;
+            }
+
+            .ctc-form-glass {
+                padding: 40px 32px;
+            }
+
+            .ctc-field-row {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .ctc-map-strip {
+                padding: 80px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ctc-hero {
+                padding: 140px 0 60px;
+            }
+
+            .ctc-hero-inner,
+            .ctc-main,
+            .ctc-map-inner {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .ctc-title {
+                font-size: clamp(44px, 13vw, 64px);
+                letter-spacing: -2px;
+            }
+
+            .ctc-desc {
+                font-size: 15px;
+            }
+
+            .ctc-form-glass {
+                padding: 32px 20px;
+                border-radius: 16px;
+            }
+
+            .ctc-form-title {
+                font-size: 28px;
+            }
+
+            .ctc-hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ctc-submit {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ctc-btn-send {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .ctc-map-address {
+                font-size: 28px;
+            }
+
+            .ctc-ch-val {
+                font-size: 13px;
+            }
+
+            .ctc-map-strip {
+                padding: 60px 0;
+            }
+        }
+
+        /* Anim */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-logo">Lychee <em>Fruit</em> BV</div>
+        <div class="loader-bar"></div>
+    </div>
+    <div id="toast"></div>
+
+    <!-- Navbar -->
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">Lychee <em>Fruit</em> BV</span>
+    <span class="nav-brand-sub">Hoofddorp · Netherlands</span>
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="index.html"  data-t="f_home">Home</a></li>
+    <li><a href="products.html"  data-t="nav_products">Collection</a></li>
+    <li><a href="about.html"  data-t="nav_about">Atelier</a></li>
+    <li><a href="shipping.html"  data-t="f_shipping">Logistics</a></li>
+    <li><a href="contact.html" class="active" data-t="nav_contact">Contact</a></li>
+  </ul>
+  
+  <div class="nav-actions" style="display:flex; align-items:center; gap:16px;">
+    <div id="lang-sw" class="dock-lang" style="position:static; background:transparent; border:none; padding:0;">
+      <button class="lbtn on" data-l="en">EN</button>
+      <button class="lbtn" data-l="nl">NL</button>
+    </div>
+    <a class="nav-cart-btn " href="cart.html" title="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+      <span class="cart-count"></span>
+    </a>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+    <!-- ── Hero ── -->
+    <section class="ctc-hero">
+        <div class="ctc-orb"></div>
+        <div class="ctc-hero-inner">
+            <div class="ctc-label">The Direct Line</div>
+            <h1 class="ctc-title">Let's<br><em>Connect</em></h1>
+            <p class="ctc-desc">Whether you're interested in bulk orders, media inquiries, or simply want to know more
+                about
+                our rare orchards — we're here.</p>
+        </div>
+    </section>
+
+    <!-- ── Main Content ── -->
+    <div class="ctc-main">
+
+        <!-- LEFT: Info Column -->
+        <div class="ctc-info">
+
+            <!-- Channel Cards -->
+            <div class="ctc-info-section rv">
+                <div class="ctc-info-label">Reach Us Directly</div>
+                <div class="ctc-channels rv">
+                    <a class="ctc-ch-card" href="mailto:info@lycheefruit.nl">
+                        <div class="ctc-ch-icon email">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div class="ctc-ch-info">
+                            <div class="ctc-ch-name">Email</div>
+                            <div class="ctc-ch-val">info@lycheefruit.nl</div>
+                        </div>
+                        <svg class="ctc-ch-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            width="16" height="16">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a class="ctc-ch-card" href="https://wa.me/31620081982" target="_blank" rel="noopener">
+                        <div class="ctc-ch-icon whatsapp">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                            </svg>
+                        </div>
+                        <div class="ctc-ch-info">
+                            <div class="ctc-ch-name">WhatsApp</div>
+                            <div class="ctc-ch-val">+31 6 20 08 19 82</div>
+                        </div>
+                        <svg class="ctc-ch-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            width="16" height="16">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a class="ctc-ch-card" href="tel:+31620081982">
+                        <div class="ctc-ch-icon phone">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 13a19.79 19.79 0 01-3.07-8.67A2 2 0 012.88 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                            </svg>
+                        </div>
+                        <div class="ctc-ch-info">
+                            <div class="ctc-ch-name">Phone</div>
+                            <div class="ctc-ch-val">+31 6 20 08 19 82</div>
+                        </div>
+                        <svg class="ctc-ch-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            width="16" height="16">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- KVK / Legal -->
+            <div class="ctc-info-section rv">
+                <div class="ctc-info-label">Legal Entity</div>
+                <div class="ctc-info-value">Lychee Fruit BV</div>
+                <div class="ctc-info-sub">KVK 96505664 · VAT NL867640558B01</div>
+            </div>
+
+            <!-- Hours -->
+            <div class="ctc-info-section rv">
+                <div class="ctc-info-label">Office Hours</div>
+                <div class="ctc-hours-grid">
+                    <div class="ctc-hour-cell">
+                        <div class="ctc-hour-day">Mon – Fri</div>
+                        <div class="ctc-hour-time">09:00 – 18:00</div>
+                    </div>
+                    <div class="ctc-hour-cell">
+                        <div class="ctc-hour-day">Saturday</div>
+                        <div class="ctc-hour-time">10:00 – 15:00</div>
+                    </div>
+                    <div class="ctc-hour-cell closed">
+                        <div class="ctc-hour-day">Sunday</div>
+                        <div class="ctc-hour-time">Closed</div>
+                    </div>
+                    <div class="ctc-hour-cell">
+                        <div class="ctc-hour-day">Response Time</div>
+                        <div class="ctc-hour-time">Within 24 hrs</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: Contact Form -->
+        <div class="ctc-form-wrap rv">
+            <div class="ctc-form-glass">
+                <div class="ctc-form-title">Send a Message</div>
+                <div class="ctc-form-sub">We read every word</div>
+
+                <form id="ctc-form" onsubmit="handleCtcSubmit(event)">
+
+                    <!-- Subject chips -->
+                    <div class="ctc-chip-label">Inquiry Type</div>
+                    <div class="ctc-subject-chips" id="ctcChips">
+                        <button type="button" class="ctc-chip active" data-subject="General Inquiry">General</button>
+                        <button type="button" class="ctc-chip" data-subject="Bulk Order">Bulk Order</button>
+                        <button type="button" class="ctc-chip" data-subject="Partnership">Partnership</button>
+                        <button type="button" class="ctc-chip" data-subject="Media & Press">Media</button>
+                        <button type="button" class="ctc-chip" data-subject="Logistics">Logistics</button>
+                    </div>
+
+                    <!-- Name + Company row -->
+                    <div class="ctc-field-row">
+                        <div class="ctc-field">
+                            <input type="text" id="ctcName" name="name" placeholder="Name" required>
+                            <label for="ctcName">Your Name</label>
+                            <div class="ctc-field-line"></div>
+                        </div>
+                        <div class="ctc-field">
+                            <input type="text" id="ctcCompany" name="company" placeholder="Company">
+                            <label for="ctcCompany">Company (optional)</label>
+                            <div class="ctc-field-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Email + Phone row -->
+                    <div class="ctc-field-row">
+                        <div class="ctc-field">
+                            <input type="email" id="ctcEmail" name="email" placeholder="Email" required>
+                            <label for="ctcEmail">Email Address</label>
+                            <div class="ctc-field-line"></div>
+                        </div>
+                        <div class="ctc-field">
+                            <input type="tel" id="ctcPhone" name="phone" placeholder="Phone">
+                            <label for="ctcPhone">Phone (optional)</label>
+                            <div class="ctc-field-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="ctc-field">
+                        <textarea id="ctcMsg" name="message" placeholder="Message" required></textarea>
+                        <label for="ctcMsg">Your Message</label>
+                        <div class="ctc-field-line"></div>
+                    </div>
+
+                    <div class="ctc-submit">
+                        <button class="ctc-btn-send" type="submit">
+                            Send Message
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <span class="ctc-send-note">We'll reply within 24 hours</span>
+                    </div>
+                </form>
+
+                <div class="ctc-success" id="ctcSuccess">
+                    <div class="ctc-success-icon">✦</div>
+                    <div class="ctc-success-title">Message Received</div>
+                    <div class="ctc-success-sub">We'll be in touch within 24 hours</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Map Strip ── -->
+    <div class="ctc-map-strip">
+        <div class="ctc-map-inner">
+            <div class="ctc-map-left rv">
+                <div class="ctc-map-label">Our Location</div>
+                <div class="ctc-map-address">
+                    Leeghwaterstraat&nbsp;87,<br>
+                    <em>Hoofddorp</em><br>
+                    Netherlands
+                </div>
+                <div class="ctc-map-meta">
+                    <div class="ctc-map-meta-row">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                        20 min from Amsterdam Schiphol
+                    </div>
+                    <div class="ctc-map-meta-row">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                        2132SR Hoofddorp, North Holland
+                    </div>
+                    <div class="ctc-map-meta-row">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 13a19.79 19.79 0 01-3.07-8.67A2 2 0 012.88 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                        </svg>
+                        +31 6 20 08 19 82
+                    </div>
+                </div>
+            </div>
+
+            <div class="ctc-map-frame rv">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2436.0!2d4.665!3d52.305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c5e1f30a4edd91%3A0x1234567890abcdef!2sLeeghwaterstraat+87%2C+2132+SR+Hoofddorp!5e0!3m2!1sen!2snl!4v1234567890"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    title="Lychee Fruit BV Location"></iframe>
+                <div class="ctc-map-overlay"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="f-info">
+      <h3 class="sec-label" style="justify-content: flex-start; margin-bottom: 24px; color: var(--gold);">Pearl Atelier</h3>
+      <p class="f-info-sub" data-t="f_vision">
+        We source the world’s most exclusive Lychee fruit from elite orchards, 
+        bringing a taste of untamed luxury and refined sweetness to Hoofddorp and beyond.
+      </p>
+      <form class="f-news-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="nl-email" placeholder="Join our private circle" data-t="f_newsletter_ph" required>
+        <button class="btn-fill rose">Join</button>
+      </form>
+    </div>
+    <div class="f-actions-col">
+      <div class="f-links-row">
+        <a href="index.html" data-t="f_home">Home</a>
+        <a href="products.html" data-t="nav_products">Collection</a>
+        <a href="about.html" data-t="nav_about">Atelier</a>
+        <a href="shipping.html" data-t="f_shipping">Logistics</a>
+        <a href="privacy.html" data-t="f_privacy">Privacy</a>
+        <a href="contact.html" data-t="nav_contact">Contact</a>
+      </div>
+      <div class="f-socials">
+        <a class="f-soc" href="https://wa.me/31620081982" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+        <a class="f-soc" href="mailto:info@lycheefruit.nl" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </div>
+      <div class="f-copy-wrap">
+        Leeghwaterstraat 87, 2132SR Hoofddorp<br>
+        © 2025 Lychee Fruit BV · KVK: 96505664
+      </div>
+    </div>
+  </div>
+  <div class="monumental-text">Lychee <em>Fruit</em> BV</div>
+</footer>
+
+    <script src="shared.js"></script>
+    <script>
+        // ── Subject Chip Logic ──
+        const chips = document.querySelectorAll('.ctc-chip');
+        chips.forEach(c => {
+            c.addEventListener('click', () => {
+                chips.forEach(x => x.classList.remove('active'));
+                c.classList.add('active');
+            });
+        });
+        // ── Form Submit ──
+        function handleCtcSubmit(e) {
+            e.preventDefault();
+            const subject = document.querySelector('.ctc-chip.active')?.dataset.subject || 'General';
+            const name = document.getElementById('ctcName').value;
+            const email = document.getElementById('ctcEmail').value;
+            const msgText = document.getElementById('ctcMsg').value;
+
+            // Open WhatsApp with populated message
+            const msg = `*New Contact Form Inquiry* 💬\n\n*Inquiry Type:* ${subject}\n\n*Contact Details:*\nName: ${name}\nEmail: ${email}\n\n*Message:*\n${msgText}`;
+            window.open("https://wa.me/31620081982?text=" + encodeURIComponent(msg), '_blank');
+
+            // Show success
+            document.getElementById('ctc-form').style.display = 'none';
+            document.getElementById('ctcSuccess').classList.add('show');
+        }
+    </script>
+</body>
+
+</html>

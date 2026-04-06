@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lychee Fruit BV — Privacy Policy</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── PRIVACY PAGE ──────────────────── */
+
+    .legal-hero {
+      padding: 180px 40px 80px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.03) 0%, transparent 60%);
+    }
+
+    .lh-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .lh-label::before,
+    .lh-label::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .lh-title {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      color: var(--cream);
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .lh-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .legal-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 100px 40px 140px;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    .legal-block {
+      margin-bottom: 60px;
+    }
+
+    .legal-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-block h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    .legal-block h3 {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 16px;
+      margin-top: 32px;
+      letter-spacing: 0.5px;
+    }
+
+    .legal-block p,
+    .legal-block ul {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .legal-block ul {
+      padding-left: 24px;
+    }
+
+    .legal-block li {
+      margin-bottom: 12px;
+    }
+
+    .legal-block li:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-block strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .legal-block a {
+      color: var(--rose);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .legal-block a:hover {
+      border-bottom-color: var(--rose);
+    }
+
+    /* Decorative Separator */
+    .legal-separator {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.3;
+      margin: 60px 0;
+    }
+
+    @media(max-width: 768px) {
+      .legal-hero {
+        padding: 140px 24px 60px;
+      }
+
+      .legal-content {
+        padding: 80px 24px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .legal-hero {
+        padding: 120px 16px 40px;
+      }
+      .lh-title {
+        font-size: clamp(32px, 10vw, 40px);
+      }
+      .legal-content {
+        padding: 60px 16px;
+      }
+      .legal-block h2 {
+        font-size: 24px;
+      }
+      .legal-block p,
+      .legal-block ul {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="loader-logo">Lychee <em>Fruit</em> BV</div>
+    <div class="loader-bar"></div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- Navbar -->
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">Lychee <em>Fruit</em> BV</span>
+    <span class="nav-brand-sub">Hoofddorp · Netherlands</span>
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="index.html"  data-t="f_home">Home</a></li>
+    <li><a href="products.html"  data-t="nav_products">Collection</a></li>
+    <li><a href="about.html"  data-t="nav_about">Atelier</a></li>
+    <li><a href="shipping.html"  data-t="f_shipping">Logistics</a></li>
+    <li><a href="contact.html"  data-t="nav_contact">Contact</a></li>
+  </ul>
+  
+  <div class="nav-actions" style="display:flex; align-items:center; gap:16px;">
+    <div id="lang-sw" class="dock-lang" style="position:static; background:transparent; border:none; padding:0;">
+      <button class="lbtn on" data-l="en">EN</button>
+      <button class="lbtn" data-l="nl">NL</button>
+    </div>
+    <a class="nav-cart-btn " href="cart.html" title="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+      <span class="cart-count"></span>
+    </a>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+  <div class="legal-hero">
+    <div class="lh-label" data-pt="p_lbl">Compliance & Security</div>
+    <h1 class="lh-title" data-pt="p_ttl">Privacy Policy</h1>
+    <div class="lh-date" data-pt="p_dat">Effective Date: January 1, 2025</div>
+  </div>
+
+  <div class="legal-content">
+
+    <div class="legal-block" data-pt="b1">
+      <h2>1. Introduction</h2>
+      <p>At <strong>Lychee Fruit BV</strong>, we treat your privacy with the same uncompromising standards we apply to our premium exotic imports. This Privacy Policy explains how your personal data is securely collected, handled, and protected when you visit our website, place an order, or communicate with us.</p>
+      <p>We strictly comply with the Dutch Telecommunications Act and the European General Data Protection Regulation (GDPR).</p>
+    </div>
+
+    <div class="legal-separator"></div>
+
+    <div class="legal-block" data-pt="b2">
+      <h2>2. Data We Collect</h2>
+      <p>We believe in data minimalism. We only collect the information absolutely necessary to fulfill your orders and provide an elite VIP service.</p>
+      <h3>Information you provide directly:</h3>
+      <ul>
+        <li><strong>Contact Details:</strong> First name, last name, email address, and phone number.</li>
+        <li><strong>Logistics Data:</strong> Delivery address, billing address, and special delivery instructions.</li>
+        <li><strong>Business Data:</strong> Company name and VAT number (for B2B clients only).</li>
+      </ul>
+      <h3>Information collected automatically:</h3>
+      <ul>
+        <li><strong>Technical Data:</strong> Anonymized generic metrics such as browser type, device type, and system language preference to optimize your aesthetic experience on our site.</li>
+      </ul>
+    </div>
+
+    <div class="legal-separator"></div>
+
+    <div class="legal-block" data-pt="b3">
+      <h2>3. How We Use Your Data</h2>
+      <p>We do not broker, sell, or rent your personal data to any third party. Your information is used exclusively for the following purposes:</p>
+      <ul>
+        <li><strong>Order Fulfillment:</strong> Operating our secure checkout system and ensuring the precision dispatch of your cold-chain delivery.</li>
+        <li><strong>Client Communication:</strong> Sending order confirmations, digital invoices, tracking updates, and responding to your direct inquiries.</li>
+        <li><strong>Legal Compliance:</strong> Retaining financial transaction records strictly to meet the legal requirements of the Dutch Tax Authorities (Belastingdienst).</li>
+      </ul>
+    </div>
+
+    <div class="legal-separator"></div>
+
+    <div class="legal-block" data-pt="b4">
+      <h2>4. Cookies & Local Storage</h2>
+      <p>Our website utilizes local device storage exclusively for essential functional purposes to enhance your immediate user experience. <strong>We do not use tracking or advertising cookies.</strong></p>
+      <ul>
+        <li><strong>Shopping Cart:</strong> We store your selected items locally on your device so your cart remains active if you close the browser.</li>
+        <li><strong>Language Preference:</strong> We remember whether you chose English (EN) or Dutch (NL) for seamless navigation.</li>
+      </ul>
+      <p>Because these mechanisms are strictly necessary for the site's core functionality, explicit cookie consent banners are not required under EU directive.</p>
+    </div>
+
+    <div class="legal-separator"></div>
+
+    <div class="legal-block" data-pt="b5">
+      <h2>5. Third-Party Services</h2>
+      <p>To safely provide our services, we utilize a very tightly controlled network of trusted technical partners:</p>
+      <ul>
+        <li><strong>EmailJS:</strong> We use an encrypted transit system via EmailJS to securely map your checkout form data into direct, secure emails to our order processing team.</li>
+        <li><strong>Logistics Partners:</strong> Limited delivery data (Name, Address, Phone) is shared with our dedicated courier networks solely for the physical delivery of your order.</li>
+      </ul>
+    </div>
+
+    <div class="legal-separator"></div>
+
+    <div class="legal-block" data-pt="b6">
+      <h2>6. Your Privacy Rights</h2>
+      <p>Under the GDPR, you have complete sovereignty over your personal data. You possess the right to:</p>
+      <ul>
+        <li><strong>Request access</strong> to the personal data we hold about you.</li>
+        <li><strong>Request rectification</strong> of any incorrect or incomplete information.</li>
+        <li><strong>Request erasure</strong> of your personal data ("Right to be forgotten"), subject to any overrides by Dutch commercial retention laws.</li>
+      </ul>
+      <p>To exercise any of these rights, please contact our data concierges at <a href="mailto:info@lycheefruit.nl">info@lycheefruit.nl</a>. We will respond promptly within 5 business days.</p>
+    </div>
+
+    <div class="legal-separator"></div>
+
+    <div class="legal-block" data-pt="b7">
+      <h2>7. Contact Information</h2>
+      <p>If you have any questions, concerns, or feedback regarding our privacy practices, please contact our headquarters directly:</p>
+      <p>
+        <strong>Lychee Fruit BV</strong><br>
+        Leeghwaterstraat 87<br>
+        2132SR Hoofddorp<br>
+        The Netherlands
+      </p>
+      <p>Email: <a href="mailto:info@lycheefruit.nl">info@lycheefruit.nl</a></p>
+    </div>
+  </div>
+  <!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="f-info">
+      <h3 class="sec-label" style="justify-content: flex-start; margin-bottom: 24px; color: var(--gold);">Pearl Atelier</h3>
+      <p class="f-info-sub" data-t="f_vision">
+        We source the world’s most exclusive Lychee fruit from elite orchards, 
+        bringing a taste of untamed luxury and refined sweetness to Hoofddorp and beyond.
+      </p>
+      <form class="f-news-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="nl-email" placeholder="Join our private circle" data-t="f_newsletter_ph" required>
+        <button class="btn-fill rose">Join</button>
+      </form>
+    </div>
+    <div class="f-actions-col">
+      <div class="f-links-row">
+        <a href="index.html" data-t="f_home">Home</a>
+        <a href="products.html" data-t="nav_products">Collection</a>
+        <a href="about.html" data-t="nav_about">Atelier</a>
+        <a href="shipping.html" data-t="f_shipping">Logistics</a>
+        <a href="privacy.html" data-t="f_privacy">Privacy</a>
+        <a href="contact.html" data-t="nav_contact">Contact</a>
+      </div>
+      <div class="f-socials">
+        <a class="f-soc" href="https://wa.me/31620081982" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+        <a class="f-soc" href="mailto:info@lycheefruit.nl" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </div>
+      <div class="f-copy-wrap">
+        Leeghwaterstraat 87, 2132SR Hoofddorp<br>
+        © 2025 Lychee Fruit BV · KVK: 96505664
+      </div>
+    </div>
+  </div>
+  <div class="monumental-text">Lychee <em>Fruit</em> BV</div>
+</footer>
+
+<script>
+  const PAGE_TRANSLATIONS = {
+    en: {
+      p_lbl: "Compliance & Security", p_ttl: "Privacy Policy", p_dat: "Effective Date: January 1, 2025",
+      b1: "<h2>1. Introduction</h2><p>At <strong>Lychee Fruit BV</strong>, we treat your privacy with the same uncompromising standards we apply to our premium exotic imports. This Privacy Policy explains how your personal data is securely collected, handled, and protected when you visit our website, place an order, or communicate with us.</p><p>We strictly comply with the Dutch Telecommunications Act and the European General Data Protection Regulation (GDPR).</p>",
+      b2: "<h2>2. Data We Collect</h2><p>We believe in data minimalism. We only collect the information absolutely necessary to fulfill your orders and provide an elite VIP service.</p><h3>Information you provide directly:</h3><ul><li><strong>Contact Details:</strong> First name, last name, email address, and phone number.</li><li><strong>Logistics Data:</strong> Delivery address, billing address, and special delivery instructions.</li><li><strong>Business Data:</strong> Company name and VAT number (for B2B clients only).</li></ul><h3>Information collected automatically:</h3><ul><li><strong>Technical Data:</strong> Anonymized generic metrics such as browser type, device type, and system language preference to optimize your aesthetic experience on our site.</li></ul>",
+      b3: "<h2>3. How We Use Your Data</h2><p>We do not broker, sell, or rent your personal data to any third party. Your information is used exclusively for the following purposes:</p><ul><li><strong>Order Fulfillment:</strong> Operating our secure checkout system and ensuring the precision dispatch of your cold-chain delivery.</li><li><strong>Client Communication:</strong> Sending order confirmations, digital invoices, tracking updates, and responding to your direct inquiries.</li><li><strong>Legal Compliance:</strong> Retaining financial transaction records strictly to meet the legal requirements of the Dutch Tax Authorities (Belastingdienst).</li></ul>",
+      b4: "<h2>4. Cookies & Local Storage</h2><p>Our website utilizes local device storage exclusively for essential functional purposes to enhance your immediate user experience. <strong>We do not use tracking or advertising cookies.</strong></p><ul><li><strong>Shopping Cart:</strong> We store your selected items locally on your device so your cart remains active if you close the browser.</li><li><strong>Language Preference:</strong> We remember whether you chose English (EN) or Dutch (NL) for seamless navigation.</li></ul><p>Because these mechanisms are strictly necessary for the site's core functionality, explicit cookie consent banners are not required under EU directive.</p>",
+      b5: "<h2>5. Third-Party Services</h2><p>To safely provide our services, we utilize a very tightly controlled network of trusted technical partners:</p><ul><li><strong>EmailJS:</strong> We use an encrypted transit system via EmailJS to securely map your checkout form data into direct, secure emails to our order processing team.</li><li><strong>Logistics Partners:</strong> Limited delivery data (Name, Address, Phone) is shared with our dedicated courier networks solely for the physical delivery of your order.</li></ul>",
+      b6: "<h2>6. Your Privacy Rights</h2><p>Under the GDPR, you have complete sovereignty over your personal data. You possess the right to:</p><ul><li><strong>Request access</strong> to the personal data we hold about you.</li><li><strong>Request rectification</strong> of any incorrect or incomplete information.</li><li><strong>Request erasure</strong> of your personal data (\"Right to be forgotten\"), subject to any overrides by Dutch commercial retention laws.</li></ul><p>To exercise any of these rights, please contact our data concierges at <a href=\"mailto:info@lycheefruit.nl\">info@lycheefruit.nl</a>. We will respond promptly within 5 business days.</p>",
+      b7: "<h2>7. Contact Information</h2><p>If you have any questions, concerns, or feedback regarding our privacy practices, please contact our headquarters directly:</p><p><strong>Lychee Fruit BV</strong><br>Leeghwaterstraat 87<br>2132SR Hoofddorp<br>The Netherlands</p><p>Email: <a href=\"mailto:info@lycheefruit.nl\">info@lycheefruit.nl</a></p>"
+    },
+    nl: {
+      p_lbl: "Compliance & Beveiliging", p_ttl: "Privacybeleid", p_dat: "Ingangsdatum: 1 Januari 2025",
+      b1: "<h2>1. Inleiding</h2><p>Bij <strong>Lychee Fruit BV</strong> behandelen we uw privacy met dezelfde compromisloze normen die we toepassen op onze premium exotische importen. Dit Privacybeleid legt uit hoe uw persoonlijke gegevens veilig worden verzameld, verwerkt en beschermd wanneer u onze website bezoekt, een bestelling plaatst of met ons communiceert.</p><p>Wij voldoen strikt aan de Nederlandse Telecommunicatiewet en de Europese Algemene Verordening Gegevensbescherming (AVG/GDPR).</p>",
+      b2: "<h2>2. Gegevens Die Wij Verzamelen</h2><p>Wij geloven in dataminimalisme. We verzamelen alleen de informatie die absoluut noodzakelijk is om uw bestellingen te verwerken en een elite VIP-service te bieden.</p><h3>Informatie die u direct verstrekt:</h3><ul><li><strong>Contactgegevens:</strong> Voornaam, achternaam, e-mailadres en telefoonnummer.</li><li><strong>Logistieke Gegevens:</strong> Afleveradres, factuuradres en speciale afleverinstructies.</li><li><strong>Bedrijfsgegevens:</strong> Bedrijfsnaam en BTW-nummer (alleen voor B2B-klanten).</li></ul><h3>Automatisch verzamelde informatie:</h3><ul><li><strong>Technische Gegevens:</strong> Geanonimiseerde generieke statistieken zoals browsertype, apparaattype en taalvoorkeur om uw esthetische ervaring op onze site te optimaliseren.</li></ul>",
+      b3: "<h2>3. Hoe Wij Uw Gegevens Gebruiken</h2><p>Wij verhandelen, verkopen of verhuren uw persoonlijke gegevens niet aan derden. Uw informatie wordt uitsluitend gebruikt voor de volgende doeleinden:</p><ul><li><strong>Orderverwerking:</strong> Het beheren van ons veilige checkout-systeem en het garanderen van de nauwkeurige verzending van uw koelketenlevering.</li><li><strong>Klantcommunicatie:</strong> Het verzenden van orderbevestigingen, digitale facturen, tracking-updates en het reageren op uw directe vragen.</li><li><strong>Wettelijke Naleving:</strong> Het bewaren van financiële transactiegegevens, uitsluitend om te voldoen aan de wettelijke eisen van de Belastingdienst.</li></ul>",
+      b4: "<h2>4. Cookies & Lokale Opslag</h2><p>Onze website maakt uitsluitend gebruik van lokale opslag op uw apparaat voor essentiële functionele doeleinden om uw directe gebruikerservaring te verbeteren. <strong>Wij gebruiken geen tracking- of advertentiecookies.</strong></p><ul><li><strong>Winkelwagen:</strong> We slaan uw geselecteerde artikelen lokaal op uw apparaat op, zodat uw winkelwagen actief blijft als u de browser sluit.</li><li><strong>Taalvoorkeur:</strong> We onthouden of u Engels (EN) of Nederlands (NL) heeft gekozen voor naadloze navigatie.</li></ul><p>Omdat deze mechanismen strikt noodzakelijk zijn voor de kernfunctionaliteit van de site, zijn expliciete cookie-toestemmingsbanners volgens de EU-richtlijn niet vereist.</p>",
+      b5: "<h2>5. Diensten Van Derden</h2><p>Om onze diensten veilig te kunnen leveren, maken we gebruik van een zeer strak gecontroleerd netwerk van vertrouwde technische partners:</p><ul><li><strong>EmailJS:</strong> Wij gebruiken een versleuteld doorvoersysteem via EmailJS om uw beveiligde checkout-formuliergegevens direct als veilige e-mails naar ons orderverwerkingsteam te sturen.</li><li><strong>Logistieke Partners:</strong> Beperkte leveringsgegevens (Naam, Adres, Telefoon) worden gedeeld met onze toegewijde koeriersnetwerken uitsluitend voor de fysieke levering van uw bestelling.</li></ul>",
+      b6: "<h2>6. Uw Privacyrechten</h2><p>Onder de AVG/GDPR heeft u volledige zeggenschap over uw persoonlijke gegevens. U heeft het recht om:</p><ul><li><strong>Toegang te vragen</strong> tot de persoonlijke gegevens die wij over u bewaren.</li><li><strong>Rectificatie te vragen</strong> van onjuiste of onvolledige informatie.</li><li><strong>Verwijdering te vragen</strong> van uw persoonlijke gegevens (\"Recht om vergeten te worden\"), behoudens eventuele uitsluitingen door Nederlandse commerciële bewaarplichten.</li></ul><p>Om een van deze rechten uit te oefenen, kunt u contact opnemen met onze data-conciërges via <a href=\"mailto:info@lycheefruit.nl\">info@lycheefruit.nl</a>. Wij reageren binnen 5 werkdagen.</p>",
+      b7: "<h2>7. Contactinformatie</h2><p>Als u vragen, zorgen of feedback heeft over onze privacypraktijken, neem dan rechtstreeks contact op met ons hoofdkantoor:</p><p><strong>Lychee Fruit BV</strong><br>Leeghwaterstraat 87<br>2132SR Hoofddorp<br>Nederland</p><p>E-mail: <a href=\"mailto:info@lycheefruit.nl\">info@lycheefruit.nl</a></p>"
+    }
+  };
+</script>
+<script src="shared.js"></script>
+</body>
+
+</html>

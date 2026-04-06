@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lychee Fruit BV — Logistics & Assurance</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── ELITE LOGISTICS PAGE ──────────────────── */
+
+    .logistics-hero {
+      padding: 180px 80px 100px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .lh-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .lh-label::before,
+    .lh-label::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .lh-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(48px, 6vw, 88px);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      color: var(--cream);
+    }
+
+    .lh-h1 em {
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 400;
+      padding-right: 8px;
+    }
+
+    .lh-p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .content-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 80px 140px;
+    }
+
+    /* Section Headers */
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(245, 237, 224, 0.05);
+    }
+
+    .sec-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    /* Dispatch Routes (Replacing Table) */
+    .routes-grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 120px;
+    }
+
+    .route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .route-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: transparent;
+      transition: background 0.4s;
+    }
+
+    .route-row:hover {
+      transform: translateX(8px);
+      border-color: rgba(245, 237, 224, 0.15);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .route-row:hover::before {
+      background: var(--gold);
+    }
+
+    .rr-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .rr-flag {
+      font-size: 32px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    }
+
+    .rr-dest h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .rr-dest p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rr-right {
+      text-align: right;
+    }
+
+    .rr-time {
+      font-size: 15px;
+      color: var(--cream);
+      font-weight: 300;
+      margin-bottom: 4px;
+    }
+
+    .rr-price {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .rr-price.free {
+      color: #25D366;
+    }
+
+    /* Side-by-Side Content Blocks */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 120px;
+      align-items: stretch;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(195, 60, 84, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+
+    .info-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .il-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .il-ico {
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* The Assurance (Returns) */
+    .assurance-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px;
+      background: rgba(18, 16, 14, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .assurance-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+    }
+
+    .ab-icon {
+      font-size: 48px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    }
+
+    .ab-title {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .ab-desc {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+    }
+
+    .ab-steps {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      width: 100%;
+      border-top: 1px solid rgba(245, 237, 224, 0.05);
+      padding-top: 40px;
+    }
+
+    .abs-item {
+      flex: 1;
+      text-align: center;
+    }
+
+    .abs-num {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 300;
+    }
+
+    .abs-txt {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 60px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      margin-top: 80px;
+    }
+
+    .ab-left h4 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .ab-left p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ab-right {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* Responsive */
+    @media(max-width: 1024px) {
+      .split-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .ab-steps {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .action-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+        border-radius: 24px;
+        padding: 40px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .logistics-hero {
+        padding: 140px 24px 60px;
+      }
+
+      .content-wrapper {
+        padding: 0 24px 80px;
+      }
+
+      .route-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 32px 24px;
+      }
+
+      .route-row:hover {
+        transform: translateY(-4px);
+      }
+
+      .route-row::before {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: 100%;
+        height: 4px;
+      }
+
+      .rr-left {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .rr-right {
+        text-align: center;
+      }
+
+      .info-card,
+      .assurance-box {
+        padding: 40px 24px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .logistics-hero {
+        padding: 120px 16px 40px;
+      }
+      .lh-h1 {
+        font-size: clamp(36px, 10vw, 44px);
+      }
+      .content-wrapper {
+        padding: 0 16px 80px;
+      }
+      .route-row {
+        padding: 24px 16px;
+      }
+      .ab-icon {
+        font-size: 32px;
+        margin-bottom: 16px;
+      }
+      .ab-title {
+        font-size: 28px;
+        margin-bottom: 12px;
+      }
+      .ab-left h4 {
+        font-size: 20px;
+      }
+      .action-bar {
+        padding: 32px 16px;
+      }
+      .ab-right {
+        flex-direction: column;
+        width: 100%;
+      }
+      .ab-right a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="loader-logo">Lychee <em>Fruit</em> BV</div>
+    <div class="loader-bar"></div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- Navbar -->
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">Lychee <em>Fruit</em> BV</span>
+    <span class="nav-brand-sub">Hoofddorp · Netherlands</span>
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="index.html"  data-t="f_home">Home</a></li>
+    <li><a href="products.html"  data-t="nav_products">Collection</a></li>
+    <li><a href="about.html"  data-t="nav_about">Atelier</a></li>
+    <li><a href="shipping.html" class="active" data-t="f_shipping">Logistics</a></li>
+    <li><a href="contact.html"  data-t="nav_contact">Contact</a></li>
+  </ul>
+  
+  <div class="nav-actions" style="display:flex; align-items:center; gap:16px;">
+    <div id="lang-sw" class="dock-lang" style="position:static; background:transparent; border:none; padding:0;">
+      <button class="lbtn on" data-l="en">EN</button>
+      <button class="lbtn" data-l="nl">NL</button>
+    </div>
+    <a class="nav-cart-btn " href="cart.html" title="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+      <span class="cart-count"></span>
+    </a>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+  <div class="logistics-hero rv">
+    <div class="lh-label" data-pt="lh_l">Policy & Protocol</div>
+    <h1 class="lh-h1" data-pt="lh_h">Logistics & <em>Assurance</em></h1>
+    <p class="lh-p d1" data-pt="lh_p">Because we work with perishable premium produce, speed is not optional—it is our core commitment. We design every aspect of our delivery architecture to protect the integrity, aroma, and flavor of our imports. We coordinate daily air freight directly from our partner farms to our Hoofddorp hub.</p>
+  </div>
+
+  <div class="infinite-marquee-container">
+    <div class="marquee-track" data-pt="sh_m">
+      <span>UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span>
+      <span class="outline">UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span>
+      <span>UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span>
+      <span class="outline">UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+
+    <!-- Dispatch Routes -->
+    <h2 class="sec-title rv" data-pt="t1">European <em>Dispatch Routes</em></h2>
+    <div class="routes-grid">
+
+      <div class="route-row rv">
+        <div class="rr-left">
+          <div class="rr-flag">🇳🇱</div>
+          <div class="rr-dest">
+            <h3 data-pt="n1_r">Netherlands</h3>
+            <p data-pt="n1_p">Domestic Priority</p>
+          </div>
+        </div>
+        <div class="rr-right">
+          <div class="rr-time" data-pt="n1_t">Same-day or Next-day</div>
+          <div class="rr-price free" data-pt="n1_c">Complimentary <span style="color:var(--muted); font-size:10px; margin-left:4px">(Next-Day)</span></div>
+        </div>
+      </div>
+
+      <div class="route-row rv d1">
+        <div class="rr-left">
+          <div class="rr-flag">🇧🇪</div>
+          <div class="rr-dest">
+            <h3 data-pt="n2_r">Belgium</h3>
+            <p data-pt="n2_p">Cross-Border Priority</p>
+          </div>
+        </div>
+        <div class="rr-right">
+          <div class="rr-time" data-pt="n2_t">Next-Day Delivery</div>
+          <div class="rr-price" data-pt="n2_c">Calculated upon request</div>
+        </div>
+      </div>
+
+      <div class="route-row rv d2">
+        <div class="rr-left">
+          <div class="rr-flag">🇩🇪 🇫🇷</div>
+          <div class="rr-dest">
+            <h3 data-pt="n3_r">Germany & France</h3>
+            <p data-pt="n3_p">Express Continental</p>
+          </div>
+        </div>
+        <div class="rr-right">
+          <div class="rr-time" data-pt="n3_t">1–2 Business Days</div>
+          <div class="rr-price" data-pt="n3_c">Calculated upon request</div>
+        </div>
+      </div>
+
+      <div class="route-row rv">
+        <div class="rr-left">
+          <div class="rr-flag">🇬🇧</div>
+          <div class="rr-dest">
+            <h3 data-pt="n4_r">United Kingdom</h3>
+            <p data-pt="n4_p">Overseas Express</p>
+          </div>
+        </div>
+        <div class="rr-right">
+          <div class="rr-time" data-pt="n4_t">2 Business Days</div>
+          <div class="rr-price" data-pt="n4_c">Calculated upon request</div>
+        </div>
+      </div>
+
+      <div class="route-row rv d1">
+        <div class="rr-left">
+          <div class="rr-flag">🌍</div>
+          <div class="rr-dest">
+            <h3 data-pt="n5_r">Rest of Europe</h3>
+            <p data-pt="n5_p">Custom Logistics</p>
+          </div>
+        </div>
+        <div class="rr-right">
+          <div class="rr-time" data-pt="n5_t">2–4 Business Days</div>
+          <div class="rr-price" style="color:var(--muted)" data-pt="n5_c">Confirmed upon request</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tech & B2B -->
+    <div class="split-section">
+      <!-- Cold Chain Tech -->
+      <div class="info-card rv" data-pt="tech_blk">
+        <h3>Thermal <em>Architecture</em></h3>
+        <p>All orders are hand-packed in our custom thermal enclosures. We utilize advanced phase-change ice packs that maintain an exact micro-climate inside the box for up to 48 hours in transit.</p>
+        <div class="info-list">
+          <div class="il-item">
+            <div class="il-ico">🛡️</div>
+            <div><strong>EU Food-Contact Certified</strong><br>Our liners exceed European health standards.</div>
+          </div>
+          <div class="il-item">
+            <div class="il-ico">⚖️</div>
+            <div><strong>Phase-Change Technology</strong><br>Medical-grade cooling gels prevent freezing and maintain absolute freshness.</div>
+          </div>
+          <div class="il-item">
+            <div class="il-ico">♻️</div>
+            <div><strong>Zero Waste Philosophy</strong><br>Outer boxes are recycled cardboard; insulating liners are 100% compostable.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Process -->
+      <div class="info-card rv d1" data-pt="proc_blk">
+        <h3>The <em>Process</em></h3>
+        <p>As a boutique importer, our fulfillment process is intentionally personal to ensure nothing sits in a warehouse longer than absolutely necessary.</p>
+        <div class="info-list">
+          <div class="il-item">
+            <div class="il-ico">01</div>
+            <div><strong>Secure Selection</strong><br>Submit your request via our secure checkout vault.</div>
+          </div>
+          <div class="il-item">
+            <div class="il-ico">02</div>
+            <div><strong>Personal Confirmation</strong><br>We review inventory and reply within 24 hours with exact dispatch timing and an invoice.</div>
+          </div>
+          <div class="il-item">
+            <div class="il-ico">03</div>
+            <div><strong>Precision Dispatch</strong><br>Payment is processed, and your order is packed securely on the morning of dispatch.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Assurance -->
+    <h2 class="sec-title rv" style="border:none; text-align:center; margin-bottom:20px;" data-pt="pol_l">The Lychee <em>Promise</em></h2>
+    <div class="assurance-box rv d1" data-pt="pol_b">
+      <div class="ab-icon">🤝</div>
+      <h3 class="ab-title">Ironclad Assurance</h3>
+      <p class="ab-desc">We do not accept compromise, and neither should you. If your delivery does not meet our rigorous standards for freshness, temperature, or condition upon arrival, we will make it right. No negotiations. No friction.</p>
+
+      <div class="ab-steps">
+        <div class="abs-item"><div class="abs-num">01</div><div class="abs-txt">Notify us within 24 hours of delivery at info@lycheefruit.nl.</div></div>
+        <div class="abs-item"><div class="abs-num">02</div><div class="abs-txt">Attach a photograph to help us refine our logistics.</div></div>
+        <div class="abs-item"><div class="abs-num">03</div><div class="abs-txt">Receive an immediate replacement or full credit for your next request.</div></div>
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar rv" data-pt="act_b">
+      <div class="ab-left">
+        <h4>B2B & Wholesale Enquiries</h4>
+        <p>Volume pricing for upscale restaurants & hotels</p>
+      </div>
+      <div class="ab-right">
+        <a href="mailto:pricelist@lycheefruit.nl" class="btn-ghost">Request Pricelist</a>
+        <a href="mailto:order@lycheefruit.nl" class="btn-fill rose">Contact Account Manager</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="f-info">
+      <h3 class="sec-label" style="justify-content: flex-start; margin-bottom: 24px; color: var(--gold);">Pearl Atelier</h3>
+      <p class="f-info-sub" data-t="f_vision">
+        We source the world’s most exclusive Lychee fruit from elite orchards, 
+        bringing a taste of untamed luxury and refined sweetness to Hoofddorp and beyond.
+      </p>
+      <form class="f-news-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="nl-email" placeholder="Join our private circle" data-t="f_newsletter_ph" required>
+        <button class="btn-fill rose">Join</button>
+      </form>
+    </div>
+    <div class="f-actions-col">
+      <div class="f-links-row">
+        <a href="index.html" data-t="f_home">Home</a>
+        <a href="products.html" data-t="nav_products">Collection</a>
+        <a href="about.html" data-t="nav_about">Atelier</a>
+        <a href="shipping.html" data-t="f_shipping">Logistics</a>
+        <a href="privacy.html" data-t="f_privacy">Privacy</a>
+        <a href="contact.html" data-t="nav_contact">Contact</a>
+      </div>
+      <div class="f-socials">
+        <a class="f-soc" href="https://wa.me/31620081982" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+        <a class="f-soc" href="mailto:info@lycheefruit.nl" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </div>
+      <div class="f-copy-wrap">
+        Leeghwaterstraat 87, 2132SR Hoofddorp<br>
+        © 2025 Lychee Fruit BV · KVK: 96505664
+      </div>
+    </div>
+  </div>
+  <div class="monumental-text">Lychee <em>Fruit</em> BV</div>
+</footer>
+
+<script>
+  const PAGE_TRANSLATIONS = {
+    en: {
+      lh_l: "Policy & Protocol", lh_h: "Logistics & <em>Assurance</em>", lh_p: "Because we work with perishable premium produce, speed is not optional—it is our core commitment. We design every aspect of our delivery architecture to protect the integrity, aroma, and flavor of our imports. We coordinate daily air freight directly from our partner farms to our Hoofddorp hub.",
+      sh_m: "<span>UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span><span class=\"outline\">UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span><span>UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span><span class=\"outline\">UNCOMPROMISING QUALITY ✦ 48-HOUR FRESHNESS ✦ EXPRESS CONTINENTAL ✦ </span>",
+      t1: "European <em>Dispatch Routes</em>",
+      n1_r: "Netherlands", n1_p: "Domestic Priority", n1_t: "Same-day or Next-day", n1_c: "Complimentary <span style=\"color:var(--muted); font-size:10px; margin-left:4px\">(Next-Day)</span>",
+      n2_r: "Belgium", n2_p: "Cross-Border Priority", n2_t: "Next-Day Delivery", n2_c: "Calculated upon request",
+      n3_r: "Germany & France", n3_p: "Express Continental", n3_t: "1–2 Business Days", n3_c: "Calculated upon request",
+      n4_r: "United Kingdom", n4_p: "Overseas Express", n4_t: "2 Business Days", n4_c: "Calculated upon request",
+      n5_r: "Rest of Europe", n5_p: "Custom Logistics", n5_t: "2–4 Business Days", n5_c: "Confirmed upon request",
+      tech_blk: "<h3>Thermal <em>Architecture</em></h3><p>All orders are hand-packed in our custom thermal enclosures. We utilize advanced phase-change ice packs that maintain an exact micro-climate inside the box for up to 48 hours in transit.</p><div class=\"info-list\"><div class=\"il-item\"><div class=\"il-ico\">🛡️</div><div><strong>EU Food-Contact Certified</strong><br>Our liners exceed European health standards.</div></div><div class=\"il-item\"><div class=\"il-ico\">⚖️</div><div><strong>Phase-Change Technology</strong><br>Medical-grade cooling gels prevent freezing and maintain absolute freshness.</div></div><div class=\"il-item\"><div class=\"il-ico\">♻️</div><div><strong>Zero Waste Philosophy</strong><br>Outer boxes are recycled cardboard; insulating liners are 100% compostable.</div></div></div>",
+      proc_blk: "<h3>The <em>Process</em></h3><p>As a boutique importer, our fulfillment process is intentionally personal to ensure nothing sits in a warehouse longer than absolutely necessary.</p><div class=\"info-list\"><div class=\"il-item\"><div class=\"il-ico\">01</div><div><strong>Secure Selection</strong><br>Submit your request via our secure checkout vault.</div></div><div class=\"il-item\"><div class=\"il-ico\">02</div><div><strong>Personal Confirmation</strong><br>We review inventory and reply within 24 hours with exact dispatch timing and an invoice.</div></div><div class=\"il-item\"><div class=\"il-ico\">03</div><div><strong>Precision Dispatch</strong><br>Payment is processed, and your order is packed securely on the morning of dispatch.</div></div></div>",
+      pol_l: "The Lychee <em>Promise</em>",
+      pol_b: "<div class=\"ab-icon\">🤝</div><h3 class=\"ab-title\">Ironclad Assurance</h3><p class=\"ab-desc\">We do not accept compromise, and neither should you. If your delivery does not meet our rigorous standards for freshness, temperature, or condition upon arrival, we will make it right. No negotiations. No friction.</p><div class=\"ab-steps\"><div class=\"abs-item\"><div class=\"abs-num\">01</div><div class=\"abs-txt\">Notify us within 24 hours of delivery at info@lycheefruit.nl.</div></div><div class=\"abs-item\"><div class=\"abs-num\">02</div><div class=\"abs-txt\">Attach a photograph to help us refine our logistics.</div></div><div class=\"abs-item\"><div class=\"abs-num\">03</div><div class=\"abs-txt\">Receive an immediate replacement or full credit for your next request.</div></div></div>",
+      act_b: "<div class=\"ab-left\"><h4>B2B & Wholesale Enquiries</h4><p>Volume pricing for upscale restaurants & hotels</p></div><div class=\"ab-right\"><a href=\"mailto:pricelist@lycheefruit.nl\" class=\"btn-ghost\">Request Pricelist</a><a href=\"mailto:order@lycheefruit.nl\" class=\"btn-fill rose\">Contact Account Manager</a></div>"
+    },
+    nl: {
+      lh_l: "Beleid & Protocol", lh_h: "Logistiek & <em>Zekerheid</em>", lh_p: "Omdat we werken met bederfelijke premium producten, is snelheid geen optie—het is onze kernbelofte. Elk aspect van onze bezorgarchitectuur is ontworpen om de integriteit, het aroma en de smaak te beschermen. Wij coördineren dagelijks luchtvracht rechtstreeks van onze partnerboerderijen naar onze hub in Hoofddorp.",
+      sh_m: "<span>COMPROMISLOZE KWALITEIT ✦ 48-UURS VERSHEID ✦ EXPRESS CONTINENTAAL ✦ </span><span class=\"outline\">COMPROMISLOZE KWALITEIT ✦ 48-UURS VERSHEID ✦ EXPRESS CONTINENTAAL ✦ </span><span>COMPROMISLOZE KWALITEIT ✦ 48-UURS VERSHEID ✦ EXPRESS CONTINENTAAL ✦ </span><span class=\"outline\">COMPROMISLOZE KWALITEIT ✦ 48-UURS VERSHEID ✦ EXPRESS CONTINENTAAL ✦ </span>",
+      t1: "Europese <em>Verzendroutes</em>",
+      n1_r: "Nederland", n1_p: "Binnenlands Prioriteit Netwerk", n1_t: "Zelfde of Volgende dag", n1_c: "Inclusief <span style=\"color:var(--muted); font-size:10px; margin-left:4px\">(Volgende dag)</span>",
+      n2_r: "België", n2_p: "Grensoverschrijdend Priority", n2_t: "Volgende Dag Bezorging", n2_c: "Berekend op aanvraag",
+      n3_r: "Duitsland & Frankrijk", n3_p: "Express Continentaal", n3_t: "1–2 Werkdagen", n3_c: "Berekend op aanvraag",
+      n4_r: "Verenigd Koninkrijk", n4_p: "Overzee Express", n4_t: "2 Werkdagen", n4_c: "Berekend op aanvraag",
+      n5_r: "Rest van Europa", n5_p: "Aangepaste Logistiek", n5_t: "2–4 Werkdagen", n5_c: "Bevestigd op aanvraag",
+      tech_blk: "<h3>Thermische <em>Architectuur</em></h3><p>Alle bestellingen worden met de hand verpakt in onze op maat gemaakte thermische dozen. We gebruiken geavanceerde koelblokken die een exact microklimaat behouden tot wel 48 uur tijdens transport.</p><div class=\"info-list\"><div class=\"il-item\"><div class=\"il-ico\">🛡️</div><div><strong>EU Voedselveilig Certificaat</strong><br>Onze verpakkingen overtreffen de Europese gezondheidsnormen.</div></div><div class=\"il-item\"><div class=\"il-ico\">⚖️</div><div><strong>Phase-Change Technologie</strong><br>Medische koelgels voorkomen bevriezing en behouden absolute versheid.</div></div><div class=\"il-item\"><div class=\"il-ico\">♻️</div><div><strong>Nul Afval Filosofie</strong><br>Buitenste dozen zijn gerecycled karton; isolerende folies zijn 100% composteerbaar.</div></div></div>",
+      proc_blk: "<h3>Het <em>Proces</em></h3><p>Als boutique importeur is ons afhandelingsproces opzettelijk persoonlijk om ervoor te zorgen dat niets langer dan absoluut noodzakelijk in een magazijn ligt.</p><div class=\"info-list\"><div class=\"il-item\"><div class=\"il-ico\">01</div><div><strong>Veilige Selectie</strong><br>Dien uw verzoek in via onze veilige checkout.</div></div><div class=\"il-item\"><div class=\"il-ico\">02</div><div><strong>Persoonlijke Bevestiging</strong><br>We controleren de voorraad en antwoorden binnen 24 uur met de exacte verzendtijd en een factuur.</div></div><div class=\"il-item\"><div class=\"il-ico\">03</div><div><strong>Nauwkeurige Verzending</strong><br>Zodra de betaling is verwerkt, wordt uw bestelling stevig verpakt in de ochtend van de verzending.</div></div></div>",
+      pol_l: "De Lychee <em>Belofte</em>",
+      pol_b: "<div class=\"ab-icon\">🤝</div><h3 class=\"ab-title\">IJzersterke Zekerheid</h3><p class=\"ab-desc\">Wij doen geen concessies, en u zou dat ook niet moeten doen. Voldoet uw levering niet aan onze strenge normen voor versheid, temperatuur of staat bij aankomst, dan maken we het in orde. Geen onderhandelingen. Geen frictie.</p><div class=\"ab-steps\"><div class=\"abs-item\"><div class=\"abs-num\">01</div><div class=\"abs-txt\">Stel ons binnen 24 uur na levering op de hoogte via info@lycheefruit.nl.</div></div><div class=\"abs-item\"><div class=\"abs-num\">02</div><div class=\"abs-txt\">Voeg een foto toe om ons te helpen onze logistiek te verfijnen.</div></div><div class=\"abs-item\"><div class=\"abs-num\">03</div><div class=\"abs-txt\">Ontvang direct een vervanging of een tegoed voor uw volgende aanvraag.</div></div></div>",
+      act_b: "<div class=\"ab-left\"><h4>B2B & Groothandel Vragen</h4><p>Volumeprijzen voor luxe restaurants & hotels</p></div><div class=\"ab-right\"><a href=\"mailto:pricelist@lycheefruit.nl\" class=\"btn-ghost\">Prijslijst Aanvragen</a><a href=\"mailto:order@lycheefruit.nl\" class=\"btn-fill rose\">Contact Accountmanager</a></div>"
+    }
+  };
+</script>
+<script src="shared.js"></script>
+</body>
+
+</html>

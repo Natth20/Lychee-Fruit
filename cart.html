@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lychee Fruit BV — Secure Inquiry</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── ELITE CART & CHECKOUT ──────────────────── */
+
+    .cart-hero {
+      padding: calc(var(--nav-h) + 60px) 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .ch-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .ch-label::before,
+    .ch-label::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .ch-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      color: var(--cream);
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .ch-h1 em {
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 400;
+      padding-right: 6px;
+    }
+
+    .cart-page {
+      padding: 0 40px 100px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      align-items: start;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    /* ── LEFT: FORM & ITEMS ── */
+    .form-area {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    /* Cart Items Minimalist List */
+    .items-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-list-header {
+      padding: 24px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .cl-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: -0.5px;
+    }
+
+    .cl-clear {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.3s;
+      padding: 0;
+    }
+
+    .cl-clear:hover {
+      color: var(--rose);
+    }
+
+    .cart-empty {
+      padding: 80px 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-empty-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+      opacity: 0.2;
+    }
+
+    .cart-empty-txt {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .ci-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(245, 237, 224, 0.05);
+      transition: opacity 0.3s;
+    }
+
+    .ci-row:hover {
+      background: rgba(245, 237, 224, 0.01);
+    }
+
+    .ci-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: #12100E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(245, 237, 224, 0.05);
+      flex-shrink: 0;
+    }
+
+    .ci-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: lighten;
+    }
+
+    .ci-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ci-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .ci-size {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ci-controls {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .ci-qty-vault {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ci-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .ci-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .ci-val {
+      width: 20px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .ci-price {
+      display: none;
+    }
+
+    .ci-del {
+      color: var(--muted);
+      font-size: 18px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+
+    .ci-del:hover {
+      color: var(--rose);
+      background: rgba(195, 60, 84, 0.1);
+    }
+
+    /* Luxury Checkout Form */
+    .form-header {
+      margin-bottom: 32px;
+    }
+
+    .sf-title {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .sf-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .form-group label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+
+    .slim-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--cream);
+      padding: 12px 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 300;
+      transition: all 0.3s ease;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .slim-input::placeholder {
+      color: rgba(245, 237, 224, 0.2);
+    }
+
+    .slim-input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .slim-input:focus+label {
+      color: var(--cream);
+    }
+
+    .slim-select {
+      appearance: none;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="%23D4AF37" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right center;
+      cursor: pointer;
+    }
+
+    .slim-select option {
+      background: var(--bg);
+      color: var(--cream);
+    }
+
+    .slim-textarea {
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: rgba(245, 237, 224, 0.05);
+      margin: 32px 0;
+      width: 100%;
+    }
+
+    /* ── RIGHT: SUMMARY VAULT ── */
+    .summary-vault {
+      background: rgba(18, 16, 14, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      position: sticky;
+      top: 120px;
+      backdrop-filter: blur(20px);
+      filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.6));
+    }
+
+    .summary-vault::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .sv-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .sum-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+    }
+
+    .sil-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--cream);
+      font-weight: 300;
+    }
+
+    .sil-price {
+      font-family: var(--font-sans);
+    }
+
+    .sv-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .sv-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .sv-val {
+      color: var(--cream);
+      font-weight: 400;
+    }
+
+    .sv-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      margin-bottom: 40px;
+    }
+
+    .sv-total-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sv-total-val {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .btn-place-order {
+      width: 100%;
+      height: 60px;
+      font-size: 13px;
+      letter-spacing: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-place-order span {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-place-order::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+      z-index: 1;
+    }
+
+    .btn-place-order:hover::before {
+      transform: translateX(100%);
+    }
+
+    .trust-badges {
+      margin-top: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tb-item {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: rgba(245, 237, 224, 0.4);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Status Box */
+    .form-status {
+      padding: 16px 20px;
+      border-radius: var(--r);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 24px;
+      text-align: center;
+      display: none;
+    }
+
+    .form-status.success {
+      background: rgba(37, 211, 102, 0.07);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      color: #25D366;
+      display: block;
+    }
+
+    .form-status.error {
+      background: rgba(195, 60, 84, 0.07);
+      border: 1px solid rgba(195, 60, 84, 0.2);
+      color: var(--rose);
+      display: block;
+    }
+
+    /* Responsive */
+    @media(max-width: 1024px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .summary-vault {
+        position: static;
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media(max-width: 768px) {
+
+      .cart-page,
+      .cart-hero {
+        padding: 40px 24px 80px;
+      }
+
+      .ch-h1 {
+        font-size: 44px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .ci-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 24px 0;
+      }
+
+      .ci-info {
+        text-align: center;
+      }
+
+      .ci-img {
+        margin: 0 auto;
+      }
+
+      .ci-controls {
+        justify-content: space-between;
+      }
+
+      .summary-vault {
+        padding: 32px 24px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .ch-h1 {
+        font-size: 32px;
+      }
+      .ci-qty-vault {
+        gap: 8px;
+      }
+      .ci-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+      }
+      .ci-name {
+        font-size: 18px;
+      }
+      .cart-page, .cart-hero {
+        padding: 32px 16px 60px;
+      }
+      .sf-title {
+        font-size: 28px;
+      }
+      .sv-total-val {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="loader-logo">Lychee <em>Fruit</em> BV</div>
+    <div class="loader-bar"></div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- Navbar -->
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">Lychee <em>Fruit</em> BV</span>
+    <span class="nav-brand-sub">Hoofddorp · Netherlands</span>
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="index.html"  data-t="f_home">Home</a></li>
+    <li><a href="products.html"  data-t="nav_products">Collection</a></li>
+    <li><a href="about.html"  data-t="nav_about">Atelier</a></li>
+    <li><a href="shipping.html"  data-t="f_shipping">Logistics</a></li>
+    <li><a href="contact.html"  data-t="nav_contact">Contact</a></li>
+  </ul>
+  
+  <div class="nav-actions" style="display:flex; align-items:center; gap:16px;">
+    <div id="lang-sw" class="dock-lang" style="position:static; background:transparent; border:none; padding:0;">
+      <button class="lbtn on" data-l="en">EN</button>
+      <button class="lbtn" data-l="nl">NL</button>
+    </div>
+    <a class="nav-cart-btn active" href="cart.html" title="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+      <span class="cart-count"></span>
+    </a>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+  <div class="cart-hero">
+    <div class="ch-label" data-pt="c1_l">Private Client</div>
+    <h1 class="ch-h1" data-pt="c1_h">Submit <em>Inquiry</em></h1>
+  </div>
+
+  <div class="cart-page">
+    <div class="cart-layout">
+
+      <!-- LEFT: FORM AND ITEMS -->
+      <div class="form-area">
+
+        <!-- Cart Items Vault -->
+        <div class="items-list">
+          <div class="cart-list-header">
+            <div class="cl-title" data-pt="c2_tl">Your Selection</div>
+            <button class="cl-clear" onclick="clearCart()" data-pt="c2_rm">Remove All ✕</button>
+          </div>
+          <div id="cart-items">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Order Form -->
+        <form id="order-form" onsubmit="submitOrder(event)" style="margin-top: 20px;">
+
+          <div class="form-header">
+            <h2 class="sf-title" data-pt="f1_tl">Contact Details</h2>
+            <div class="sf-sub" data-pt="f1_sub">Your information is securely encrypted</div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-pt="l_fn">First Name</label>
+                <input id="o-fname" type="text" class="slim-input" placeholder="Jan" required data-pt="p_fn">
+              </div>
+              <div class="form-group">
+                <label data-pt="l_ln">Last Name</label>
+                <input id="o-lname" type="text" class="slim-input" placeholder="de Vries" required data-pt="p_ln">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-pt="l_em">Email Address</label>
+                <input id="o-email" type="email" class="slim-input" placeholder="jan@example.nl" required
+                  data-pt="p_em">
+              </div>
+              <div class="form-group">
+                <label data-pt="l_ph">Phone Number</label>
+                <input id="o-phone" type="tel" class="slim-input" placeholder="+31 6 000 00 000" required
+                  data-pt="p_ph">
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-pt="l_co">Company / Restaurant (Optional)</label>
+              <input id="o-company" type="text" class="slim-input" placeholder="Name of your business" data-pt="p_co">
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="form-header">
+            <h2 class="sf-title" data-pt="f2_tl">Delivery Route</h2>
+            <div class="sf-sub" data-pt="f2_sub">Where should we dispatch?</div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label data-pt="l_str">Street Address & Number</label>
+              <input id="o-street" type="text" class="slim-input" placeholder="George Gershwinlaan 241" required
+                data-pt="p_str">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label data-pt="l_ci">City</label>
+                <input id="o-city" type="text" class="slim-input" placeholder="Hoofddorp" required data-pt="p_ci">
+              </div>
+              <div class="form-group">
+                <label data-pt="l_pc">Postal Code</label>
+                <input id="o-postal" type="text" class="slim-input" placeholder="1082 MT" required data-pt="p_pc">
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-pt="l_ct">Country</label>
+              <select id="o-country" class="slim-input slim-select">
+                <option data-pt="o_nl">Netherlands</option>
+                <option data-pt="o_be">Belgium</option>
+                <option data-pt="o_de">Germany</option>
+                <option data-pt="o_fr">France</option>
+                <option data-pt="o_uk">United Kingdom</option>
+                <option data-pt="o_eu">Other (Europe)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-top: 8px;">
+              <label data-pt="l_nt">Concierge Instructions (Optional)</label>
+              <textarea id="o-notes" class="slim-input slim-textarea"
+                placeholder="Gate codes, preferred delivery time..." data-pt="p_nt"></textarea>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- RIGHT: SUMMARY VAULT -->
+      <div>
+        <div class="summary-vault tilt-card" id="checkout-vault">
+          <div class="tilt-glare-wrap">
+            <div class="tilt-glare" id="tilt-glare"></div>
+          </div>
+          <div class="sv-title" data-pt="sm_tl">Order Summary</div>
+
+          <div class="sum-items-list" id="sum-items">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="sv-lines">
+            <div class="sv-line"><span data-pt="sm_shp">Express Air Freight</span> <span class="sv-val" id="sum-ship"
+                style="color:var(--gold)" data-pt="sm_pri">Priority</span></div>
+          </div>
+
+          <div class="sv-total-row" style="display:none;">
+            <span class="sv-total-lbl" data-pt="sm_tot">Total</span>
+            <span class="sv-total-val" id="sum-total">€0.00</span>
+          </div>
+
+          <!-- The actual submit button is here, but linked to the form via JS or trigger -->
+          <button class="btn-fill rose btn-place-order" id="order-btn"
+            onclick="document.getElementById('order-form').requestSubmit()">
+            <span id="order-btn-txt" data-pt="btn_c">Confirm Request <svg width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14m-7-7l7 7-7 7" />
+              </svg></span>
+          </button>
+
+          <div id="order-status" class="form-status"></div>
+
+          <div class="trust-badges">
+            <div class="tb-item" data-pt="tb_1">🔒 End-to-End Encryption</div>
+            <div class="tb-item" data-pt="tb_2">❄️ Unbroken Cold Chain Guarantee</div>
+            <div class="tb-item" data-pt="tb_3">📦 Global Express Delivery</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="f-info">
+      <h3 class="sec-label" style="justify-content: flex-start; margin-bottom: 24px; color: var(--gold);">Pearl Atelier</h3>
+      <p class="f-info-sub" data-t="f_vision">
+        We source the world’s most exclusive Lychee fruit from elite orchards, 
+        bringing a taste of untamed luxury and refined sweetness to Hoofddorp and beyond.
+      </p>
+      <form class="f-news-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="nl-email" placeholder="Join our private circle" data-t="f_newsletter_ph" required>
+        <button class="btn-fill rose">Join</button>
+      </form>
+    </div>
+    <div class="f-actions-col">
+      <div class="f-links-row">
+        <a href="index.html" data-t="f_home">Home</a>
+        <a href="products.html" data-t="nav_products">Collection</a>
+        <a href="about.html" data-t="nav_about">Atelier</a>
+        <a href="shipping.html" data-t="f_shipping">Logistics</a>
+        <a href="privacy.html" data-t="f_privacy">Privacy</a>
+        <a href="contact.html" data-t="nav_contact">Contact</a>
+      </div>
+      <div class="f-socials">
+        <a class="f-soc" href="https://wa.me/31620081982" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+        <a class="f-soc" href="mailto:info@lycheefruit.nl" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </div>
+      <div class="f-copy-wrap">
+        Leeghwaterstraat 87, 2132SR Hoofddorp<br>
+        © 2025 Lychee Fruit BV · KVK: 96505664
+      </div>
+    </div>
+  </div>
+  <div class="monumental-text">Lychee <em>Fruit</em> BV</div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    // ── EFFECT 4: 3D TILT WITH GLARE ──
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.getElementById('checkout-vault');
+      const glare = document.getElementById('tilt-glare');
+      if (card && glare) {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -10;
+          const rotateY = ((x - centerX) / centerX) * 10;
+          card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+          const angle = Math.atan2(y - centerY, x - centerX) * 180 / Math.PI - 90;
+          const distance = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+          const opacity = Math.min((distance / Math.max(centerX, centerY)) * 0.5, 0.5);
+          card.style.setProperty('--glare-angle', `${angle}deg`);
+          card.style.setProperty('--glare-opacity', `${opacity}`);
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+          card.style.setProperty('--glare-opacity', `0`);
+        });
+      }
+    });
+
+    // Replace these with actual EmailJS credentials
+    const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ORDER = 'YOUR_ORDER_TEMPLATE_ID';
+
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl = document.getElementById('cart-items');
+      const sumItems = document.getElementById('sum-items');
+      const l = currentLang;
+      const t = PAGE_TRANSLATIONS[l];
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">📂</div>
+        <div class="cart-empty-txt">${t.j_empty_txt}</div>
+        <a class="btn-ghost" href="index.html#products">${t.j_empty_btn}</a>
+      </div>`;
+        sumItems.innerHTML = '';
+        updateSummary(0);
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(item => `
+    <div class="ci-row">
+      <div class="ci-img">
+        <img src="${item.img || ''}" alt="" onerror="this.style.display='none'">
+        <div style="position:relative;z-index:2">${item.emoji}</div>
+      </div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name[l]}</div>
+        <div class="ci-size">${PAGE_TRANSLATIONS[l].j_pkg}: ${item.size}</div>
+      </div>
+      <div class="ci-controls">
+        <div class="ci-qty-vault">
+          <button class="ci-btn" onclick="updateQty('${item.id}', -1)">−</button>
+          <span class="ci-val">${item.qty}</span>
+          <button class="ci-btn" onclick="updateQty('${item.id}', 1)">+</button>
+        </div>
+        <button class="ci-del" onclick="delItem('${item.id}')" title="Remove">✕</button>
+      </div>
+    </div>
+  `).join('');
+
+      const total = getCartTotal();
+      sumItems.innerHTML = cart.map((item, idx) => `
+      <span>0${idx + 1}. ${item.name[l]} <span style="color:var(--muted); font-size:12px; margin-left:4px">(${item.size} × ${item.qty})</span></span>
+    </div>
+  `).join('');
+
+      updateSummary(total);
+    }
+
+    function updateSummary(total) {
+      const shipEl = document.getElementById('sum-ship');
+      if (total === 0) {
+        shipEl.textContent = '—';
+        shipEl.style.color = 'var(--muted)';
+      } else if (true) {
+        shipEl.textContent = PAGE_TRANSLATIONS[currentLang].j_comp;
+        shipEl.style.color = 'var(--gold)';
+      } else {
+        shipEl.textContent = PAGE_TRANSLATIONS[currentLang].j_calc;
+        shipEl.style.color = 'var(--muted)';
+      }
+    }
+
+    function updateQty(id, delta) {
+      const cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function delItem(id) { removeFromCart(id); renderCart(); }
+
+    function clearCart() {
+      if (!confirm(PAGE_TRANSLATIONS[currentLang].j_confirm)) return;
+      localStorage.removeItem('lf_cart');
+      updateCartBadge(); renderCart();
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const cart = getCart();
+      const l = currentLang;
+      if (cart.length === 0) { showToast(PAGE_TRANSLATIONS[l].j_err_empty); return; }
+
+      const form = document.getElementById('order-form');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const btn = document.getElementById('order-btn');
+      const txt = document.getElementById('order-btn-txt');
+      const status = document.getElementById('order-status');
+
+      const name = document.getElementById('o-fname').value + ' ' + document.getElementById('o-lname').value;
+      const email = document.getElementById('o-email').value;
+      const phone = document.getElementById('o-phone').value || '—';
+      const company = document.getElementById('o-company').value || '—';
+      const address = document.getElementById('o-street').value;
+      const postal = document.getElementById('o-postal').value;
+      const city = document.getElementById('o-city').value;
+      const country = document.getElementById('o-country').value;
+      const notes = document.getElementById('o-notes').value || '—';
+
+      const orderItems = cart.map((i, idx) => `*${idx + 1}.* ${i.name[l]} - ${i.size} × ${i.qty}`).join('\n');
+
+      const msg = `*New VIP Order Request* 📦\n\n*Customer Details:*\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}\n\n*Delivery Details:*\nAddress: ${address}\nCity: ${city}, ${postal}\nCountry: ${country}\n\n*Order Items:*\n${orderItems}\n\n*Concierge Notes:*\n${notes}`;
+
+      window.open("https://wa.me/31620081982?text=" + encodeURIComponent(msg), '_blank');
+
+      status.className = 'form-status success';
+      status.textContent = PAGE_TRANSLATIONS[l].j_s_ok;
+      localStorage.removeItem('lf_cart');
+      updateCartBadge(); renderCart();
+      form.reset();
+    }
+
+    // Simple spin animation for loading
+    const style = document.createElement('style');
+    style.innerHTML = '@keyframes spinAnim { 100% { transform: rotate(360deg); } } .spin { animation: spinAnim 2s linear infinite; }';
+    document.head.appendChild(style);
+
+    const PAGE_TRANSLATIONS = {
+      en: {
+        c1_l: "Private Client", c1_h: "Secure <em>Inquiry</em>",
+        c2_tl: "Your Selection", c2_rm: "Remove All ✕",
+        f1_tl: "Contact Details", f1_sub: "Your information is securely encrypted",
+        l_fn: "First Name", p_fn: "Jan", l_ln: "Last Name", p_ln: "de Vries",
+        l_em: "Email Address", p_em: "jan@example.nl", l_ph: "Phone Number", p_ph: "+31 6 000 00 000",
+        l_co: "Company / Restaurant (Optional)", p_co: "Name of your business",
+        f2_tl: "Delivery Route", f2_sub: "Where should we dispatch?",
+        l_str: "Street Address & Number", p_str: "George Gershwinlaan 241",
+        l_ci: "City", p_ci: "Hoofddorp", l_pc: "Postal Code", p_pc: "2132SR",
+        l_ct: "Country", o_nl: "Netherlands", o_be: "Belgium", o_de: "Germany", o_fr: "France", o_uk: "United Kingdom", o_eu: "Other (Europe)",
+        l_nt: "Concierge Instructions (Optional)", p_nt: "Gate codes, preferred delivery time...",
+        sm_tl: "Order Summary", sm_sub: "Subtotal", sm_shp: "Express Air Freight", sm_pri: "Priority", sm_tax: "Taxes (Included)", sm_tot: "Total",
+        btn_c: "Confirm Request",
+        tb_1: "🔒 End-to-End Encryption", tb_2: "❄️ Unbroken Cold Chain Guarantee", tb_3: "📦 Global Express Delivery",
+        j_empty_txt: "Your selection is currently empty.", j_empty_btn: "Discover the Collection",
+        j_pkg: "Package", j_comp: "Complimentary", j_calc: "Calculated via email",
+        j_confirm: "Clear all items from your selection?", j_err_empty: "Your selection is empty.",
+        j_enc: "Encrypting request...", j_btn_c: "Confirm Request",
+        j_s_ok: "✅ Order details securely transmitted. Expect a confirmation within 24 hours.",
+        j_s_err: "❌ Transmission failed. Please email order@lycheefruit.nl directly."
+      },
+      nl: {
+        c1_l: "Privécliënt", c1_h: "Beveiligde <em>Aanvraag</em>",
+        c2_tl: "Uw Selectie", c2_rm: "Alles Verwijderen ✕",
+        f1_tl: "Contactgegevens", f1_sub: "Uw informatie is veilig versleuteld",
+        l_fn: "Voornaam", p_fn: "Jan", l_ln: "Achternaam", p_ln: "de Vries",
+        l_em: "E-mailadres", p_em: "jan@voorbeeld.nl", l_ph: "Telefoonnummer", p_ph: "+31 6 000 00 000",
+        l_co: "Bedrijf / Restaurant (Optioneel)", p_co: "Naam van uw bedrijf",
+        f2_tl: "Bezorgroute", f2_sub: "Waar mogen we leveren?",
+        l_str: "Straat en Huisnummer", p_str: "George Gershwinlaan 241",
+        l_ci: "Stad", p_ci: "Hoofddorp", l_pc: "Postcode", p_pc: "2132SR",
+        l_ct: "Land", o_nl: "Nederland", o_be: "België", o_de: "Duitsland", o_fr: "Frankrijk", o_uk: "Verenigd Koninkrijk", o_eu: "Overig (Europa)",
+        l_nt: "Conciërge Instructies (Optioneel)", p_nt: "Poortcodes, gewenste levertijd...",
+        sm_tl: "Besteloverzicht", sm_sub: "Subtotaal", sm_shp: "Express Luchtvracht", sm_pri: "Priority", sm_tax: "Belastingen (Inbegrepen)", sm_tot: "Totaal",
+        btn_c: "Aanvraag Bevestigen",
+        tb_1: "🔒 End-to-End Versleuteling", tb_2: "❄️ Ononderbroken Koelketen Garantie", tb_3: "📦 Wereldwijde Express Levering",
+        j_empty_txt: "Uw selectie is momenteel leeg.", j_empty_btn: "Ontdek de Collectie",
+        j_pkg: "Verpakking", j_comp: "Gratis", j_calc: "Berekend via e-mail",
+        j_confirm: "Alle items uit uw selectie verwijderen?", j_err_empty: "Uw selectie is leeg.",
+        j_enc: "Aanvraag versleutelen...", j_btn_c: "Aanvraag Bevestigen",
+        j_s_ok: "✅ Bestelgegevens veilig verzonden. Verwacht een bevestiging binnen 24 uur.",
+        j_s_err: "❌ Verzending mislukt. Stuur direct een e-mail naar order@lycheefruit.nl."
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+
+</html>

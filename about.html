@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lychee Fruit BV — Our Story</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap');
+
+/* ── ABOUT PAGE STYLES ──────────────────── */
+
+/* Hero */
+.about-hero { padding: 180px 80px 100px; max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: center; }
+.ah-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; color: var(--gold); display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.ah-label::before { content: ''; width: 32px; height: 1px; background: var(--gold); opacity: 0.5; }
+.ah-h1 { font-family: var(--font-serif); font-size: clamp(56px, 6vw, 100px); font-weight: 300; line-height: 0.95; letter-spacing: -2px; margin-bottom: 32px; color: var(--cream); }
+.ah-h1 em { font-style: italic; color: var(--rose); font-weight: 400; padding-right: 8px; }
+.ah-p { font-size: 18px; color: var(--muted); line-height: 1.8; max-width: 540px; font-weight: 300; }
+
+/* Company Card */
+.company-card { background: rgba(26,23,21,0.6); border: 1px solid var(--border); border-radius: var(--r); padding: 48px 40px; backdrop-filter: blur(12px); box-shadow: 0 40px 80px rgba(0,0,0,0.5); position: relative; overflow: hidden; }
+.company-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--rose), transparent); }
+.cc-row { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(245,237,224,0.05); }
+.cc-row:last-child { border-bottom: none; padding-bottom: 0; }
+.cc-ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(10,9,8,0.5); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; border: 1px solid rgba(245,237,224,0.05); }
+.cc-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+.cc-val { font-size: 14px; font-weight: 400; color: var(--cream); line-height: 1.5; }
+.cc-val a { color: var(--cream); transition: color 0.3s; }
+.cc-val a:hover { color: var(--rose); }
+
+/* Founder Letter */
+.founder-section { padding: 140px 80px 80px; background: var(--bg); display: flex; align-items: center; justify-content: center; text-align: center; position: relative; }
+.founder-content { max-width: 800px; position: relative; z-index: 2; }
+.founder-quote { font-family: var(--font-serif); font-size: clamp(28px, 3.5vw, 44px); font-weight: 300; line-height: 1.5; color: var(--cream); margin-bottom: 48px; letter-spacing: -0.5px; }
+.founder-sig { font-family: 'Alex Brush', cursive; font-size: 56px; color: var(--gold); line-height: 1; transform: rotate(-3deg); display: inline-block; }
+.founder-role { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
+
+/* Sourcing Map */
+.map-section { padding: 80px 80px 140px; background: var(--bg); overflow: hidden; }
+.map-container { position: relative; width: 100%; max-width: 1000px; margin: 60px auto 0; aspect-ratio: 16/9; background: radial-gradient(circle at center, rgba(195,60,84,0.05) 0%, transparent 60%); }
+.map-visual { width: 100%; height: 100%; object-fit: contain; opacity: 0.15; filter: contrast(120%) drop-shadow(0 0 20px rgba(212,175,55,0.4)); }
+.map-point { position: absolute; width: 12px; height: 12px; background: var(--rose); border-radius: 50%; box-shadow: 0 0 20px var(--rose); z-index: 10; display: flex; align-items: center; justify-content: center; }
+.map-point.ams { top: 28%; left: 49%; background: var(--gold); box-shadow: 0 0 30px var(--gold); transform: scale(1.4); }
+.map-point.chn { top: 40%; left: 82%; }
+.map-point.bra { top: 62%; left: 32%; }
+.map-point.bel { top: 29%; left: 47%; transform: scale(0.8); }
+.pulse-ring { position: absolute; inset: -12px; border: 1px solid var(--rose); border-radius: 50%; animation: pulseRing 2s infinite; opacity: 0.6; }
+.map-point.ams .pulse-ring { border-color: var(--gold); inset: -16px; animation-delay: 0.5s; }
+@keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2.5); opacity: 0; } }
+.map-label { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream); white-space: nowrap; background: rgba(10,9,8,0.8); padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.map-point:hover .map-label { opacity: 1; }
+/* Draw curved lines using SVG */
+.map-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-lines path { fill: none; stroke: var(--rose); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.4; animation: dashAnim 30s linear infinite; }
+@keyframes dashAnim { to { stroke-dashoffset: -1000; } }
+
+/* ── NEW MEGA PROCESS SECION ── */
+.mega-process { padding: 140px 0; background: var(--bg2); border-top: 1px solid var(--border); }
+.proc-step { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; max-width: 1440px; margin: 0 auto 160px; padding: 0 80px; align-items: center; }
+.proc-step:last-child { margin-bottom: 0; }
+.proc-step.flip .proc-img { order: 2; }
+.proc-step.flip .proc-txt { order: 1; }
+.proc-img { position: relative; width: 100%; aspect-ratio: 4/5; border-radius: var(--r); overflow: hidden; border: 1px solid var(--border); box-shadow: 0 40px 80px rgba(0,0,0,0.5); }
+.proc-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: transform 2s ease; }
+.proc-step:hover .proc-img img { transform: scale(1.05); }
+.proc-txt { position: relative; }
+.proc-num { font-family: var(--font-mono); font-size: clamp(80px, 10vw, 160px); color: rgba(245,237,224,0.03); line-height: 1; font-weight: 700; position: absolute; top: -60px; left: -20px; z-index: 0; pointer-events: none; }
+.proc-txt h3 { position: relative; z-index: 1; font-family: var(--font-serif); font-size: clamp(40px, 4vw, 56px); font-weight: 300; margin-bottom: 24px; color: var(--cream); }
+.proc-txt p { position: relative; z-index: 1; font-size: 16px; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+/* ── NEW FULLSCREEN IMPACT SECION ── */
+.impact-fullscreen { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.impact-bg { position: absolute; inset: 0; width: 100%; height: 100%; background-position: center; background-size: cover; background-attachment: fixed; filter: brightness(0.4) saturate(0.8); z-index: -1; transform: scale(1.05); transition: transform 0.8s ease; }
+.impact-fullscreen:hover .impact-bg { transform: scale(1); filter: brightness(0.5) saturate(1); }
+.impact-content { position: relative; z-index: 1; max-width: 1000px; padding: 0 40px; }
+.impact-content h2 { font-family: var(--font-serif); font-size: clamp(32px, 5vw, 64px); font-weight: 300; line-height: 1.3; color: var(--cream); font-style: italic; letter-spacing: -1px; text-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+
+/* ── NEW HERITAGE TYPOGRAPHY ── */
+.heritage-typo { padding: 180px 80px; background: var(--bg); text-align: center; }
+.ht-title { font-family: var(--font-serif); font-size: clamp(64px, 8vw, 120px); font-weight: 300; line-height: 0.95; letter-spacing: -3px; color: var(--bg); -webkit-text-stroke: 1px var(--border-g); margin: 32px 0 48px; text-transform: uppercase; }
+.ht-title em { font-style: normal; color: var(--cream); -webkit-text-stroke: 0; font-family: 'Alex Brush', cursive; font-size: 1.2em; text-transform: none; display: block; margin-top: -20px; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.ht-desc { font-size: 18px; color: var(--muted); line-height: 1.8; max-width: 650px; margin: 0 auto; font-weight: 300; }
+
+/* Responsive */
+@media(max-width: 1024px) {
+  .about-hero { grid-template-columns: 1fr; gap: 60px; }
+  .proc-step { grid-template-columns: 1fr; gap: 40px; margin-bottom: 100px; }
+  .proc-step.flip .proc-img { order: 1; }
+  .proc-step.flip .proc-txt { order: 2; }
+}
+@media(max-width: 768px) {
+  .about-hero { padding: 120px 24px 60px; }
+  .founder-section, .map-section, .mega-process, .heritage-typo { padding: 80px 24px; }
+  .proc-step { padding: 0; margin-bottom: 80px; }
+  .ht-title { font-size: 48px; letter-spacing: -1px; }
+  .ht-title em { font-size: 64px; }
+  .impact-fullscreen { height: 80vh; min-height: 500px; }
+  .map-container { display: none; } /* Hide complex map on mobile */
+}
+@media(max-width: 480px) {
+  .about-hero {
+    gap: 40px;
+  }
+  .ah-h1 {
+    font-size: clamp(36px, 10vw, 44px);
+  }
+  .cc-row {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+  }
+  .founder-sig {
+    font-size: 40px;
+  }
+  .proc-txt h3 {
+    font-size: 32px;
+  }
+  .ht-title { font-size: 36px; }
+  .ht-title em { font-size: 48px; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-logo">Lychee <em>Fruit</em> BV</div><div class="loader-bar"></div></div>
+<div id="toast"></div>
+
+<!-- Navbar -->
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">Lychee <em>Fruit</em> BV</span>
+    <span class="nav-brand-sub">Hoofddorp · Netherlands</span>
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="index.html"  data-t="f_home">Home</a></li>
+    <li><a href="products.html"  data-t="nav_products">Collection</a></li>
+    <li><a href="about.html" class="active" data-t="nav_about">Atelier</a></li>
+    <li><a href="shipping.html"  data-t="f_shipping">Logistics</a></li>
+    <li><a href="contact.html"  data-t="nav_contact">Contact</a></li>
+  </ul>
+  
+  <div class="nav-actions" style="display:flex; align-items:center; gap:16px;">
+    <div id="lang-sw" class="dock-lang" style="position:static; background:transparent; border:none; padding:0;">
+      <button class="lbtn on" data-l="en">EN</button>
+      <button class="lbtn" data-l="nl">NL</button>
+    </div>
+    <a class="nav-cart-btn " href="cart.html" title="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+      <span class="cart-count"></span>
+    </a>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="about-hero">
+  <div>
+    <div class="ah-label rv" data-pt="a_h1">Our Heritage</div>
+    <h1 class="ah-h1 rv d1" data-pt="a_tl">Lychee<br><em>Fruit BV</em></h1>
+    <p class="ah-p rv d2" data-pt="a_p1">We are a premium exotic fruit importer with a singular pursuit: to bridge the gap between the world's most renowned orchards and the finest tables in Europe. Uncompromising quality, zero middlemen, 48-hour freshness.</p>
+  </div>
+  <div class="company-card rv d2">
+    <div class="cc-row"><div class="cc-ico">🏢</div><div><div class="cc-label" data-pt="c_hq">Headquarters</div><div class="cc-val">Leeghwaterstraat 87<br>2132SR Hoofddorp, NL</div></div></div>
+    <div class="cc-row"><div class="cc-ico">✉️</div><div><div class="cc-label" data-pt="c_gi">General Inquiries</div><div class="cc-val"><a href="mailto:info@lycheefruit.nl">info@lycheefruit.nl</a></div></div></div>
+    <div class="cc-row"><div class="cc-ico">📞</div><div><div class="cc-label" data-pt="c_wa">WhatsApp</div><div class="cc-val"><a href="https://wa.me/31620081982">+31 6 200 81 982</a></div></div></div>
+    <div class="cc-row"><div class="cc-ico">🧾</div><div><div class="cc-label" data-pt="c_reg">Registry</div><div class="cc-val">KVK: 96505664<br>VAT: NL867640558B01</div></div></div>
+  </div>
+</section>
+
+<!-- Founder's Letter -->
+<section class="founder-section">
+  <div class="founder-content">
+    <div class="sec-label center rv" data-pt="f_tl">A Word From The Founder</div>
+    <p class="founder-quote rv d1" data-pt="f_q">"True luxury in food isn't just about the taste. It's about knowing exactly where it comes from, respecting the soil that nurtured it, and honoring the hands that picked it. We built this company because the world's finest fruits deserve to be experienced exactly as nature intended — completely fresh."</p>
+    <div class="rv d2">
+      <div class="founder-sig" data-pt="f_f">Lychee Fruit Family</div>
+      <div class="founder-role" data-pt="f_r">Founders · Hoofddorp, 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- Global Sourcing Map -->
+<section class="map-section">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="sec-label center rv" data-pt="m_lbl">Global Network</div>
+      <h2 class="sec-h2 rv d1" data-pt="m_h">The <em>48-Hour</em> Journey</h2>
+      <p class="sec-sub rv d2" data-pt="m_p">Our logistics network is a masterpiece of modern cold-chain technology. We coordinate daily air freight directly from our partner farms to our Hoofddorp hub.</p>
+    </div>
+    
+    <div class="map-container rv d2">
+      <svg class="map-visual" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+         <text x="500" y="270" text-anchor="middle" fill="var(--gold)" opacity="0.1" font-size="200" font-weight="bold" font-family="var(--font-sans)">WORLD</text>
+      </svg>
+      
+      <!-- Flight Paths -->
+      <svg class="map-lines" viewBox="0 0 1000 500" preserveAspectRatio="none">
+        <path d="M 820 200 Q 650 50 490 140" /> <!-- China to AMS -->
+        <path d="M 320 310 Q 400 200 490 140" /> <!-- Brazil to AMS -->
+      </svg>
+      
+      <div class="map-point ams" title="Hoofddorp Hub"><div class="pulse-ring"></div><div class="map-label">Hoofddorp</div></div>
+      <div class="map-point chn" title="Guangdong, China"><div class="pulse-ring"></div><div class="map-label">Guangdong</div></div>
+      <div class="map-point bra" title="São Francisco Valley, Brazil"><div class="pulse-ring"></div><div class="map-label">Brazil</div></div>
+      <div class="map-point bel" title="Wépion, Belgium"><div class="pulse-ring"></div><div class="map-label">Wépion</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEW: Cinematic Process ── -->
+<section class="mega-process">
+  <!-- Step 01 -->
+  <div class="proc-step">
+    <div class="proc-img rv"><img src="images/about1.jpg" alt="The Soil" onerror="this.onerror=null; this.style.opacity=0; this.parentElement.style.background='#12100E'"></div>
+    <div class="proc-txt rv d1">
+      <div class="proc-num">01</div>
+      <h3 data-pt="s1_t">The Soil</h3>
+      <p data-pt="s1_p">True luxury cannot be manufactured; it must be cultivated. We scour the earth for the perfect microclimates, partnering exclusively with artisan farmers who harvest solely by hand. We ignore mass production entirely in favor of heritage techniques that respect the earth.</p>
+    </div>
+  </div>
+  
+  <!-- Step 02 -->
+  <div class="proc-step flip">
+    <div class="proc-img rv d1"><img src="images/about2.jpg" alt="The Selection" onerror="this.onerror=null; this.style.opacity=0; this.parentElement.style.background='#12100E'"></div>
+    <div class="proc-txt rv">
+      <div class="proc-num">02</div>
+      <h3 data-pt="s2_t">The Selection</h3>
+      <p data-pt="s2_p">Every harvest passes through a rigorous, uncompromising physical inspection. We evaluate color, fragrance, structural integrity, and sugar levels. We reject anything less than absolute perfection. Our meticulous grading ensures that only the pinnacle of the crop proceeds to packaging.</p>
+    </div>
+  </div>
+
+  <!-- Step 03 -->
+  <div class="proc-step">
+    <div class="proc-img rv border-r"><img src="images/about3.jpg" alt="The Cold" onerror="this.onerror=null; this.style.opacity=0; this.parentElement.style.background='#12100E'"></div>
+    <div class="proc-txt rv d1">
+      <div class="proc-num">03</div>
+      <h3 data-pt="s3_t">The Cold</h3>
+      <p data-pt="s3_p">Time is the enemy of taste. Within minutes of harvest, our fruits enter a continuous, unbroken cold chain that naturally locks in sugars and aromas without chemical interference. From the packing house to the cargo hold to your door, the temperature remains perfectly static.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEW: Fullscreen Impact ── -->
+<section class="impact-fullscreen">
+  <div class="impact-bg rv" style="background-image: url('images/mango-origin.jpg');"></div>
+  <div class="impact-content rv d1">
+    <div class="sec-label center" style="color:var(--gold)" data-pt="i_l">Our Philosophy</div>
+    <h2 data-pt="i_q">"We do not inherit the earth, we borrow it. True luxury leaves no trace behind."</h2>
+  </div>
+</section>
+
+<!-- ── NEW: Heritage Typography ── -->
+<section class="heritage-typo">
+  <div class="max-w text-center">
+    <div class="sec-label center rv" data-pt="h_l">The Legacy</div>
+    <h2 class="ht-title rv d1" data-pt="h_tl">Born In <br><em>Hoofddorp</em></h2>
+    <p class="ht-desc rv d2" data-pt="h_p">What began as a personal quest for the perfect fruit has evolved into Europe's premier exotic import network. No timelines. No corporate milestones. Just a singular, uncompromising pursuit of flavor, delivered directly from the hands that grew it to the tables that demand it.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="f-info">
+      <h3 class="sec-label" style="justify-content: flex-start; margin-bottom: 24px; color: var(--gold);">Pearl Atelier</h3>
+      <p class="f-info-sub" data-t="f_vision">
+        We source the world’s most exclusive Lychee fruit from elite orchards, 
+        bringing a taste of untamed luxury and refined sweetness to Hoofddorp and beyond.
+      </p>
+      <form class="f-news-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="nl-email" placeholder="Join our private circle" data-t="f_newsletter_ph" required>
+        <button class="btn-fill rose">Join</button>
+      </form>
+    </div>
+    <div class="f-actions-col">
+      <div class="f-links-row">
+        <a href="index.html" data-t="f_home">Home</a>
+        <a href="products.html" data-t="nav_products">Collection</a>
+        <a href="about.html" data-t="nav_about">Atelier</a>
+        <a href="shipping.html" data-t="f_shipping">Logistics</a>
+        <a href="privacy.html" data-t="f_privacy">Privacy</a>
+        <a href="contact.html" data-t="nav_contact">Contact</a>
+      </div>
+      <div class="f-socials">
+        <a class="f-soc" href="https://wa.me/31620081982" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+        <a class="f-soc" href="mailto:info@lycheefruit.nl" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </div>
+      <div class="f-copy-wrap">
+        Leeghwaterstraat 87, 2132SR Hoofddorp<br>
+        © 2025 Lychee Fruit BV · KVK: 96505664
+      </div>
+    </div>
+  </div>
+  <div class="monumental-text">Lychee <em>Fruit</em> BV</div>
+</footer>
+
+<script>
+  const PAGE_TRANSLATIONS = {
+    en: {
+      a_h1: "Our Heritage", a_tl: "Lychee<br><em>Fruit BV</em>",
+      a_p1: "We are a premium exotic fruit importer with a singular pursuit: to bridge the gap between the world's most renowned orchards and the finest tables in Europe. Uncompromising quality, zero middlemen, 48-hour freshness.",
+      c_hq: "Headquarters", c_gi: "General Inquiries", c_wa: "WhatsApp", c_reg: "Registry",
+      f_tl: "A Word From The Founder",
+      f_q: "\"True luxury in food isn't just about the taste. It's about knowing exactly where it comes from, respecting the soil that nurtured it, and honoring the hands that picked it. We built this company because the world's finest fruits deserve to be experienced exactly as nature intended — completely fresh.\"",
+      f_f: "Lychee Fruit Family", f_r: "Founders · Hoofddorp, 2025",
+      m_lbl: "Global Network", m_h: "The <em>48-Hour</em> Journey", m_p: "Our logistics network is a masterpiece of modern cold-chain technology. We coordinate daily air freight directly from our partner farms to our Hoofddorp hub.",
+      s1_t: "The Soil", s1_p: "True luxury cannot be manufactured; it must be cultivated. We scour the earth for the perfect microclimates, partnering exclusively with artisan farmers who harvest solely by hand. We ignore mass production entirely in favor of heritage techniques that respect the earth.",
+      s2_t: "The Selection", s2_p: "Every harvest passes through a rigorous, uncompromising physical inspection. We evaluate color, fragrance, structural integrity, and sugar levels. We reject anything less than absolute perfection. Our meticulous grading ensures that only the pinnacle of the crop proceeds to packaging.",
+      s3_t: "The Cold", s3_p: "Time is the enemy of taste. Within minutes of harvest, our fruits enter a continuous, unbroken cold chain that naturally locks in sugars and aromas without chemical interference. From the packing house to the cargo hold to your door, the temperature remains perfectly static.",
+      i_l: "Our Philosophy", i_q: "\"We do not inherit the earth, we borrow it. True luxury leaves no trace behind.\"",
+      h_l: "The Legacy", h_tl: "Born In <br><em>Hoofddorp</em>", h_p: "What began as a personal quest for the perfect fruit has evolved into Europe's premier exotic import network. No timelines. No corporate milestones. Just a singular, uncompromising pursuit of flavor, delivered directly from the hands that grew it to the tables that demand it."
+    },
+    nl: {
+      a_h1: "Ons Erfgoed", a_tl: "Lychee<br><em>Fruit BV</em>",
+      a_p1: "Wij zijn een premium importeur van exotisch fruit met één doel: de brug slaan tussen de beroemdste boomgaarden ter wereld en de beste tafels in Europa. Compromisloze kwaliteit, geen tussenpersonen, 48-uurs versheid.",
+      c_hq: "Hoofdkantoor", c_gi: "Algemene Vragen", c_wa: "WhatsApp", c_reg: "Registratie",
+      f_tl: "Een Woord Van De Oprichter",
+      f_q: "\"Echte luxe in eten gaat niet alleen om de smaak. Het gaat erom precies te weten waar het vandaan komt, respect voor de bodem die het heeft gevoed, en eer voor de handen die het hebben geplukt. Omdat het beste fruit ter wereld het verdient om precies te worden ervaren zoals de natuur het bedoeld heeft — volledig vers.\"",
+      f_f: "Lychee Fruit Familie", f_r: "Oprichters · Hoofddorp, 2025",
+      m_lbl: "Wereldwijd Netwerk", m_h: "De <em>48-Uurs</em> Reis", m_p: "Ons logistieke netwerk is een meesterwerk van moderne koelketentechnologie. Wij coördineren dagelijks luchtvracht rechtstreeks van onze partnerboerderijen naar onze hub in Hoofddorp.",
+      s1_t: "De Bodem", s1_p: "Echte luxe kan niet worden gefabriceerd; het moet worden gecultiveerd. Wij zoeken de aarde af naar de perfecte microklimaten en werken exclusief samen met ambachtelijke boeren die uitsluitend met de hand oogsten.",
+      s2_t: "De Selectie", s2_p: "Elke oogst ondergaat een strenge, compromisloze fysieke inspectie. Wij beoordelen kleur, geur, structurele integriteit en suikerniveaus. We verwerpen alles wat minder is dan absolute perfectie.",
+      s3_t: "De Kou", s3_p: "Tijd is de vijand van smaak. Binnen enkele minuten na de oogst komen onze vruchten in een ononderbroken koelketen die van nature suikers en aroma's vasthoudt zonder chemische inmenging.",
+      i_l: "Onze Filosofie", i_q: "\"We erven de aarde niet, we lenen haar. Echte luxe laat geen sporen achter.\"",
+      h_l: "De Erfenis", h_tl: "Geboren In <br><em>Hoofddorp</em>", h_p: "Wat begon als een persoonlijke zoektocht naar het perfecte fruit, is geëvolueerd naar het belangrijkste importnetwerk voor exotisch fruit in Europa. Geen mijlpalen. Gewoon een enkelvoudig streven naar smaak, rechtstreeks van de bodem naar de tafels die erom vragen."
+    }
+  };
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

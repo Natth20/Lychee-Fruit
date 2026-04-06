@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lychee Fruit BV — Product</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ═══════════════════════════════════════
+       PRODUCT — STICKY SPLIT ATELIER
+    ═══════════════════════════════════════ */
+    :root {
+      --pc: #E8315A;
+      --pc-dim: rgba(232, 49, 90, 0.15);
+    }
+
+    /* ── Custom Cursor ── */
+    #cur-dot {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pc);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 18px var(--pc), 0 0 6px var(--pc);
+      transition: width .3s, height .3s, background .5s;
+      mix-blend-mode: screen;
+    }
+
+    #cur-ring {
+      position: fixed;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--pc);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      opacity: 0.35;
+      transition: width .5s, height .5s, border-color .5s, opacity .3s;
+    }
+
+    body:hover #cur-dot,
+    body:hover #cur-ring {
+      opacity: 1;
+    }
+
+    /* ── REVEAL ── */
+    .rv2 {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .85s cubic-bezier(.19, 1, .22, 1), transform .85s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    .rv2.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .rv2.d1 {
+      transition-delay: .1s
+    }
+
+    .rv2.d2 {
+      transition-delay: .2s
+    }
+
+    .rv2.d3 {
+      transition-delay: .3s
+    }
+
+    .rv2.d4 {
+      transition-delay: .4s
+    }
+
+    /* ══════════════════════════════
+       MAIN LAYOUT — STICKY SPLIT
+    ══════════════════════════════ */
+    .pdp-wrap {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      align-items: start;
+    }
+
+    /* ── LEFT: The Museum Liquid Stage ── */
+    .pdp-left {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Organic Image Aura */
+    .pdp-aura-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1.5);
+      width: 80%;
+      height: 80%;
+      min-width: 500px;
+      min-height: 500px;
+      object-fit: cover;
+      filter: blur(120px) saturate(2);
+      opacity: 0.6;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease-in-out;
+      animation: aura-drift 20s infinite alternate ease-in-out;
+    }
+
+    @keyframes aura-drift {
+      0% {
+        transform: translate(-50%, -50%) scale(1.5) rotate(-5deg);
+      }
+      100% {
+        transform: translate(-45%, -55%) scale(1.8) rotate(5deg);
+      }
+    }
+
+    /* Product image */
+    .pdp-img-stage {
+      position: relative;
+      z-index: 3;
+      width: 380px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      transform: translateY(-20px);
+    }
+
+    #pdp-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.8)) drop-shadow(0 20px 20px var(--pc-dim));
+      transition: filter .6s ease, transform .1s linear;
+      animation: imgFloat 8s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes imgFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+
+      50% {
+        transform: translateY(-16px) rotate(1deg);
+      }
+    }
+
+    #pdp-emoji {
+      font-size: 200px;
+      line-height: 1;
+      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .9));
+      animation: imgFloat 8s ease-in-out infinite;
+      display: none;
+    }
+
+    /* Country badge top-left of stage */
+    .pdp-country {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(7, 6, 13, .72);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    /* Thumbnail styling removed */
+
+    /* ── RIGHT: Scrollable Info ── */
+    .pdp-right {
+      padding: 100px 64px 120px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── SECTION HOOK ── */
+    .pdp-hook {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .pdp-hook-txt {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted2);
+      white-space: nowrap;
+    }
+
+    .pdp-hook-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .pdp-hook-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pc);
+      box-shadow: 0 0 10px var(--pc);
+      flex-shrink: 0;
+      transition: background .5s;
+    }
+
+    /* ── PRODUCT NAME ── */
+    .pdp-pname {
+      font-family: var(--font-serif);
+      font-size: clamp(54px, 5.5vw, 96px);
+      font-weight: 300;
+      line-height: 0.88;
+      letter-spacing: -3px;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .pdp-pname em {
+      display: block;
+      font-style: italic;
+      background: var(--grad-rose);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pdp-psub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* Accent divider — product color gradient */
+    .pdp-accent-line {
+      height: 1px;
+      background: linear-gradient(to right, var(--pc), transparent 55%);
+      margin-bottom: 36px;
+      transition: background .5s;
+    }
+
+    /* Description */
+    .pdp-desc {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 56px;
+    }
+
+    /* ── ATTRIBUTE TRIPTYCH ── */
+    .pdp-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .pdp-tri-cell {
+      background: var(--bg2);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background .25s;
+    }
+
+    .pdp-tri-cell:hover {
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .pdp-tri-lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    .pdp-tri-val {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+
+    /* ── QUALITY LIST ── */
+    .pdp-qualities {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pdp-q {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left .3s, background .3s;
+    }
+
+    .pdp-q:hover {
+      padding-left: 10px;
+      background: rgba(255, 255, 255, .015);
+    }
+
+    .pdp-q-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--pc-dim);
+      border: 1px solid rgba(232, 49, 90, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      transition: background .5s, border-color .5s;
+    }
+
+    .pdp-q-label {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    /* ── SECTION SEPARATOR ── */
+    .pdp-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── SIZE SELECTOR ── */
+    .pdp-sz-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 14px;
+    }
+
+    .pdp-sizes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .pdp-sz {
+      padding: 11px 26px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .pdp-sz:hover {
+      border-color: rgba(232, 49, 90, .35);
+      color: var(--cream);
+    }
+
+    .pdp-sz.on {
+      border-color: var(--pc);
+      background: var(--pc-dim);
+      color: var(--pc);
+    }
+
+    /* ── CTA ── */
+    .pdp-cta-block {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .pdp-qty {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+      background: rgba(7, 6, 13, .7);
+      flex-shrink: 0;
+    }
+
+    .pdp-q-btn {
+      width: 46px;
+      height: 54px;
+      background: transparent;
+      border: none;
+      color: var(--cream);
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color .2s;
+    }
+
+    .pdp-q-btn:hover {
+      color: var(--pc);
+    }
+
+    .pdp-q-num {
+      width: 40px;
+      text-align: center;
+      background: transparent;
+      border: none;
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .pdp-add-btn {
+      flex: 1;
+      height: 54px;
+      border-radius: 100px;
+      border: none;
+      background: var(--pc);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .pdp-add-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .18) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .pdp-add-btn:hover::before {
+      opacity: 1;
+    }
+
+    .pdp-add-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 50px rgba(232, 49, 90, .4);
+    }
+
+    .pdp-checkout {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      transition: all .3s;
+      margin-bottom: 56px;
+    }
+
+    .pdp-checkout:hover {
+      color: var(--cream);
+      border-color: rgba(232, 49, 90, .3);
+    }
+
+    /* ── NUTRITION LAB ── */
+    .pdp-lab-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .pdp-lab-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted2);
+      white-space: nowrap;
+    }
+
+    .pdp-lab-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .pdp-lab-chip {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--pc);
+      border: 1px solid var(--pc-dim);
+      border-radius: 100px;
+      padding: 3px 12px;
+      white-space: nowrap;
+    }
+
+    .pdp-nutr-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 72px;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pdp-nutr-row:last-child {
+      border-bottom: none;
+    }
+
+    .pdp-nutr-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pdp-nutr-bar {
+      height: 2px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .pdp-nutr-fill {
+      height: 100%;
+      background: var(--pc);
+      width: 0;
+      border-radius: 2px;
+      transition: width 1.3s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    .pdp-nutr-val {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--cream);
+      text-align: right;
+    }
+
+    .pdp-nutr-unit {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--muted2);
+      margin-left: 2px;
+    }
+
+    /* ── SHIPPING GRID ── */
+    .pdp-ship-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 56px;
+    }
+
+    .pdp-ship-cell {
+      background: var(--bg2);
+      padding: 22px 20px;
+    }
+
+    .pdp-ship-flag {
+      font-size: 20px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pdp-ship-country {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 4px;
+    }
+
+    .pdp-ship-time {
+      font-size: 14px;
+      color: var(--cream);
+      font-weight: 300;
+    }
+
+    /* ── REFINED RELATED PRODUCTS (PREMIUM GLASS) ── */
+    .pdp-related {
+      padding: 100px 5%;
+      border-top: 1px solid var(--border);
+    }
+
+    .pdp-rel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .pdp-rel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: rgba(7, 6, 13, .5);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      text-decoration: none;
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .pdp-rel-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+      transition: all 0.5s;
+    }
+
+    .pdp-rel-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(20, 18, 28, .6);
+    }
+
+    .pr-bg {
+      position: absolute;
+      inset: 0;
+      display: block;
+      pointer-events: none;
+      opacity: 0.5;
+      transition: opacity 0.5s;
+    }
+
+    .pdp-rel-card:hover .pr-bg {
+      opacity: 1;
+    }
+
+    .pr-tag {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .pr-img-wrap {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pr-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+      transition: transform 0.6s cubic-bezier(.19, 1, .22, 1), filter 0.6s;
+    }
+
+    .pdp-rel-card:hover .pr-img-wrap img {
+      transform: scale(1.08) translateY(-10px);
+      filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.8));
+    }
+
+    .pr-info {
+      padding: 0 24px 32px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .pr-name {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      color: var(--cream);
+    }
+
+    .pr-name em {
+      font-style: italic;
+    }
+
+    .pr-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    @media (max-width: 1024px) {
+      .pdp-rel-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pdp-rel-grid {
+        grid-template-columns: 1fr;
+        margin-top: 32px;
+      }
+
+      .pr-img-wrap {
+        height: 240px;
+      }
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1100px) {
+      .pdp-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .pdp-left {
+        position: relative;
+        height: 60vh;
+        min-height: 480px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .pdp-aura-bg {
+        min-width: 400px;
+        min-height: 400px;
+      }
+
+      .pdp-right {
+        padding: 64px 40px 80px;
+        max-width: 800px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pdp-left {
+        height: 50vh;
+        min-height: 380px;
+      }
+
+      .pdp-aura-bg {
+        min-width: 300px;
+        min-height: 300px;
+        width: 100%;
+        height: 100%;
+      }
+
+      .pdp-img-stage {
+        width: 250px;
+        height: 250px;
+      }
+
+      .pdp-right {
+        padding: 48px 24px 60px;
+      }
+
+      .pdp-pname {
+        font-size: clamp(40px, 10vw, 56px);
+      }
+
+      .pdp-triptych {
+        grid-template-columns: 1fr;
+      }
+
+      .pdp-tri-cell {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+      }
+
+      .pdp-nutr-row {
+        grid-template-columns: 100px 1fr 60px;
+        gap: 12px;
+      }
+
+      .pdp-ship-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pdp-cta-block {
+        flex-direction: row;
+        width: 100%;
+      }
+
+      .pdp-qty {
+        height: 54px;
+      }
+
+      .pdp-add-btn {
+        height: 54px;
+        flex: 1;
+      }
+
+      .pdp-related {
+        padding: 60px 24px;
+      }
+
+      #cur-dot,
+      #cur-ring {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .pdp-left {
+        height: 45vh;
+        min-height: 320px;
+      }
+
+      .pdp-country {
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        justify-content: center;
+      }
+
+      .pdp-pname {
+        font-size: clamp(34px, 12vw, 42px);
+      }
+
+      .pdp-img-stage {
+        width: 200px;
+        height: 200px;
+      }
+
+      .pdp-right {
+        padding: 40px 16px 60px;
+      }
+
+      .pdp-nutr-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 14px 0;
+      }
+
+      .pdp-nutr-bar {
+        margin-top: 4px;
+        margin-bottom: 4px;
+      }
+
+      .pdp-nutr-val {
+        text-align: left;
+      }
+      
+      .pdp-sizes {
+        flex-direction: column;
+      }
+      
+      .pdp-sz {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Custom cursor -->
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+
+  <div id="loader">
+    <div class="loader-logo">Lychee <em>Fruit</em> BV</div>
+    <div class="loader-bar"></div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <a class="nav-brand" href="index.html">
+      <span class="nav-brand-main">Lychee <em>Fruit</em> BV</span>
+      <span class="nav-brand-sub">Hoofddorp · Netherlands</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-t="f_home">Home</a></li>
+      <li><a href="products.html" class="active" data-t="nav_products">Collection</a></li>
+      <li><a href="about.html" data-t="nav_about">Atelier</a></li>
+      <li><a href="shipping.html" data-t="f_shipping">Logistics</a></li>
+    </ul>
+    <div class="nav-actions" style="display:flex;align-items:center;gap:16px;">
+      <div id="lang-sw" class="dock-lang" style="position:static;background:transparent;border:none;padding:0;">
+        <button class="lbtn on" data-l="en">EN</button>
+        <button class="lbtn" data-l="nl">NL</button>
+      </div>
+      <a class="nav-cart-btn" href="cart.html" title="Cart">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        <span class="cart-count"></span>
+      </a>
+      <div class="nav-toggle"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- ══ MAIN SPLIT ══ -->
+  <div class="pdp-wrap">
+
+    <!-- LEFT: Sticky Visual Stage -->
+    <div class="pdp-left">
+      <!-- Organic Image Aura -->
+      <img class="pdp-aura-bg" id="pdpAuraBg" alt="" onerror="this.style.display='none'">
+
+      <!-- Country badge -->
+      <div class="pdp-country">
+        <span id="pdp-flag" style="font-size: 18px; filter: saturate(0.8);">—</span>
+        <span id="pdp-origin-short">—</span>
+      </div>
+
+      <!-- Image -->
+      <div class="pdp-img-stage" id="pdpImgStage">
+        <img id="pdp-img" alt=""
+          onerror="this.style.display='none';document.getElementById('pdp-emoji').style.display='block'">
+        <div id="pdp-emoji"></div>
+      </div>
+
+      <!-- Thumbnails disabled per request -->
+    </div>
+
+    <!-- RIGHT: Scrollable Content -->
+    <div class="pdp-right">
+
+      <!-- Breadcrumb -->
+      <div
+        style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-bottom:48px;display:flex;gap:8px;align-items:center;"
+        class="rv2">
+        <a href="index.html" style="transition:color .2s" onmouseover="this.style.color='var(--cream)'"
+          onmouseout="this.style.color=''" data-t="f_home">Home</a>
+        <span style="opacity:.3">/</span>
+        <a href="products.html" style="transition:color .2s" onmouseover="this.style.color='var(--cream)'"
+          onmouseout="this.style.color=''" data-t="nav_products">Collection</a>
+        <span style="opacity:.3">/</span>
+        <span style="color:var(--rose)" id="pdp-bc">—</span>
+      </div>
+
+      <!-- 01 — IDENTITY -->
+      <div class="pdp-hook rv2">
+        <span class="pdp-hook-txt" data-pt="p_id">01 — Identity</span>
+        <div class="pdp-hook-line"></div>
+        <div class="pdp-hook-dot" id="hDot"></div>
+      </div>
+
+      <h1 class="pdp-pname rv2 d1">
+        <em id="pdp-name">—</em>
+      </h1>
+      <div class="pdp-psub rv2 d2" id="pdp-sub">—</div>
+      <div class="pdp-accent-line rv2 d2" id="pdpAccLine"></div>
+      <p class="pdp-desc rv2 d3" id="pdp-desc">—</p>
+
+      <!-- Attribute triptych -->
+      <div class="pdp-triptych rv2 d3">
+        <div class="pdp-tri-cell">
+          <div class="pdp-tri-lbl" data-pt="p_orig">Origin</div>
+          <div class="pdp-tri-val" id="tri-origin">—</div>
+        </div>
+        <div class="pdp-tri-cell">
+          <div class="pdp-tri-lbl" data-pt="p_grd">Grade</div>
+          <div class="pdp-tri-val" data-pt="p_agrd">A-Grade</div>
+        </div>
+        <div class="pdp-tri-cell">
+          <div class="pdp-tri-lbl" data-pt="p_del">Delivery</div>
+          <div class="pdp-tri-val" data-pt="p_48">48 H</div>
+        </div>
+      </div>
+
+      <!-- 02 — QUALITY -->
+      <div class="pdp-hook rv2">
+        <span class="pdp-hook-txt" data-pt="p_qual">02 — Quality</span>
+        <div class="pdp-hook-line"></div>
+        <div class="pdp-hook-dot" id="hDot2"></div>
+      </div>
+      <div class="pdp-qualities rv2 d1" id="pdpQualities"></div>
+
+      <div class="pdp-sep"></div>
+
+      <!-- 03 — RESERVE -->
+      <div class="pdp-hook rv2">
+        <span class="pdp-hook-txt" data-pt="p_res">03 — Reserve</span>
+        <div class="pdp-hook-line"></div>
+        <div class="pdp-hook-dot" id="hDot3"></div>
+      </div>
+
+      <div class="pdp-sz-label rv2" data-pt="p_sz">Select Package</div>
+      <div class="pdp-sizes rv2 d1" id="pdpSizes"></div>
+
+      <div class="pdp-cta-block rv2 d2">
+        <div class="pdp-qty">
+          <button class="pdp-q-btn" onclick="changeQty(-1)">−</button>
+          <input class="pdp-q-num" id="qty" type="number" value="1" min="1" max="99" readonly>
+          <button class="pdp-q-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="pdp-add-btn" onclick="addCurrentToCart()" data-pt="p_add">Add to Cart</button>
+      </div>
+      <a class="pdp-checkout rv2 d3" href="cart.html" data-pt="p_chk">Proceed to Checkout →</a>
+
+      <!-- 04 — ANALYSIS -->
+      <div class="pdp-hook rv2">
+        <span class="pdp-hook-txt" data-pt="p_lab">04 — Lab Analysis</span>
+        <div class="pdp-hook-line"></div>
+        <div class="pdp-hook-dot" id="hDot4"></div>
+      </div>
+
+      <div class="pdp-lab-header rv2">
+        <div class="pdp-lab-title" data-pt="p_nutr">Nutritional Values</div>
+        <div class="pdp-lab-line"></div>
+        <div class="pdp-lab-chip" id="labChip" data-pt="p_100">Per 100g</div>
+      </div>
+      <div id="pdpNutr" class="rv2 d1"></div>
+
+      <div class="pdp-sep"></div>
+
+      <!-- 05 — SHIPPING -->
+      <div class="pdp-hook rv2">
+        <span class="pdp-hook-txt" data-pt="p_del2">05 — Delivery</span>
+        <div class="pdp-hook-line"></div>
+        <div class="pdp-hook-dot"></div>
+      </div>
+
+      <div class="pdp-ship-grid rv2 d1">
+        <div class="pdp-ship-cell">
+          <span class="pdp-ship-flag">🇳🇱</span>
+          <div class="pdp-ship-country" data-pt="p_s1">Netherlands</div>
+          <div class="pdp-ship-time" data-pt="p_s1_t">Same-day / Next-day</div>
+        </div>
+        <div class="pdp-ship-cell">
+          <span class="pdp-ship-flag">🇧🇪</span>
+          <div class="pdp-ship-country" data-pt="p_s2">Belgium</div>
+          <div class="pdp-ship-time" data-pt="p_s2_t">Next-day</div>
+        </div>
+        <div class="pdp-ship-cell">
+          <span class="pdp-ship-flag">🇩🇪</span>
+          <div class="pdp-ship-country" data-pt="p_s3">Germany / France</div>
+          <div class="pdp-ship-time" data-pt="p_s3_t">1–2 days</div>
+        </div>
+        <div class="pdp-ship-cell">
+          <span class="pdp-ship-flag">🌍</span>
+          <div class="pdp-ship-country" data-pt="p_s4">Rest of Europe</div>
+          <div class="pdp-ship-time" data-pt="p_s4_t">2–3 days</div>
+        </div>
+      </div>
+      <p class="rv2" style="font-size:13px;color:var(--muted);line-height:1.8;margin-top:-32px;margin-bottom:0;">
+        <span data-pt="p_plcy1">Insulated cold-packaging. Unbroken cold chain.</span>
+        <a href="shipping.html" style="color:var(--rose);text-decoration:none;" data-pt="p_plcy2">Read Policy →</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ RELATED ══ -->
+  <div class="pdp-related">
+    <div class="sec-label rv" data-pt="exp_m">Explore More</div>
+    <div class="pdp-rel-grid rv" id="related-grid"></div>
+  </div>
+
+  <!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="f-info">
+      <h3 class="sec-label" style="justify-content: flex-start; margin-bottom: 24px; color: var(--gold);">Pearl Atelier</h3>
+      <p class="f-info-sub" data-t="f_vision">
+        We source the world’s most exclusive Lychee fruit from elite orchards, 
+        bringing a taste of untamed luxury and refined sweetness to Hoofddorp and beyond.
+      </p>
+      <form class="f-news-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="nl-email" placeholder="Join our private circle" data-t="f_newsletter_ph" required>
+        <button class="btn-fill rose">Join</button>
+      </form>
+    </div>
+    <div class="f-actions-col">
+      <div class="f-links-row">
+        <a href="index.html" data-t="f_home">Home</a>
+        <a href="products.html" data-t="nav_products">Collection</a>
+        <a href="about.html" data-t="nav_about">Atelier</a>
+        <a href="shipping.html" data-t="f_shipping">Logistics</a>
+        <a href="privacy.html" data-t="f_privacy">Privacy</a>
+        <a href="contact.html" data-t="nav_contact">Contact</a>
+      </div>
+      <div class="f-socials">
+        <a class="f-soc" href="https://wa.me/31620081982" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+        <a class="f-soc" href="mailto:info@lycheefruit.nl" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+      </div>
+      <div class="f-copy-wrap">
+        Leeghwaterstraat 87, 2132SR Hoofddorp<br>
+        © 2025 Lychee Fruit BV · KVK: 96505664
+      </div>
+    </div>
+  </div>
+  <div class="monumental-text">Lychee <em>Fruit</em> BV</div>
+</footer>
+
+  <script>
+    const PAGE_TRANSLATIONS = {
+      en: {
+        p_add: "Add to Cart", p_chk: "Proceed to Checkout →", exp_m: "Explore More",
+        f_home: "Home", nav_products: "Collection",
+        p_id: "01 — Identity", p_orig: "Origin", p_grd: "Grade", p_agrd: "A-Grade", p_del: "Delivery", p_48: "48 H",
+        p_qual: "02 — Quality", p_res: "03 — Reserve", p_sz: "Select Package",
+        p_lab: "04 — Lab Analysis", p_nutr: "Nutritional Values", p_100: "Per 100g",
+        p_del2: "05 — Delivery", p_s1: "Netherlands", p_s1_t: "Same-day / Next-day",
+        p_s2: "Belgium", p_s2_t: "Next-day", p_s3: "Germany / France", p_s3_t: "1–2 days",
+        p_s4: "Rest of Europe", p_s4_t: "2–3 days",
+        p_plcy1: "Insulated cold-packaging. Unbroken cold chain.", p_plcy2: "Read Policy →"
+      },
+      nl: {
+        p_add: "In Winkelwagen", p_chk: "Afrekenen →", exp_m: "Ontdek Meer",
+        f_home: "Home", nav_products: "Collectie",
+        p_id: "01 — Identiteit", p_orig: "Oorsprong", p_grd: "Kwaliteit", p_agrd: "A-Klasse", p_del: "Levering", p_48: "48 U",
+        p_qual: "02 — Kwaliteit", p_res: "03 — Reserveren", p_sz: "Selecteer Pakket",
+        p_lab: "04 — Lab Analyse", p_nutr: "Voedingswaarden", p_100: "Per 100g",
+        p_del2: "05 — Bezorging", p_s1: "Nederland", p_s1_t: "Zelfde dag / Volgende dag",
+        p_s2: "België", p_s2_t: "Volgende dag", p_s3: "Duitsland / Frankrijk", p_s3_t: "1–2 dagen",
+        p_s4: "Rest van Europa", p_s4_t: "2–3 dagen",
+        p_plcy1: "Geïsoleerde koelverpakking. Ononderbroken koelketen.", p_plcy2: "Lees Beleid →"
+      }
+    };
+  </script>
+  <script src="shared.js"></script>
+  <script>
+    let currentProduct = null, selectedSize = 0, qty = 1;
+
+    // ── Custom cursor
+    const curDot = document.getElementById('cur-dot');
+    const curRing = document.getElementById('cur-ring');
+    let rrx = 0, rry = 0, rdx = 0, rdy = 0;
+    document.addEventListener('mousemove', e => {
+      curDot.style.left = e.clientX + 'px';
+      curDot.style.top = e.clientY + 'px';
+      rdx = e.clientX; rdy = e.clientY;
+    });
+    (function ringRaf() {
+      rrx += (rdx - rrx) * 0.1;
+      rry += (rdy - rry) * 0.1;
+      curRing.style.left = rrx + 'px';
+      curRing.style.top = rry + 'px';
+      requestAnimationFrame(ringRaf);
+    })();
+
+    // ── IntersectionObserver for reveals
+    const rvObs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.1 });
+
+    // ── Lab bar observer
+    const labObs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.pdp-nutr-fill').forEach(b => b.style.width = b.dataset.w);
+          labObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    // ── Mouse parallax on image
+    const imgStage = document.getElementById('pdpImgStage');
+    const pdpImg = document.getElementById('pdp-img');
+    let mx = 0, my = 0, ix = 0, iy = 0;
+    document.querySelector('.pdp-left')?.addEventListener('mousemove', e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+    document.querySelector('.pdp-left')?.addEventListener('mouseleave', () => { mx = 0; my = 0; });
+    (function imgRaf() {
+      ix += (mx - ix) * 0.07;
+      iy += (my - iy) * 0.07;
+      if (pdpImg) {
+        pdpImg.style.transform = `translate(${ix * 12}px,${iy * 12}px) rotate(${ix * 1.5}deg)`;
+      }
+      requestAnimationFrame(imgRaf);
+    })();
+
+    function changeQty(d) {
+      const el = document.getElementById('qty');
+      el.value = Math.max(1, Math.min(99, parseInt(el.value) + d));
+      qty = parseInt(el.value);
+    }
+
+    function selectSz(el, i) {
+      document.querySelectorAll('.pdp-sz').forEach(b => b.classList.remove('on'));
+      el.classList.add('on');
+      selectedSize = i;
+    }
+
+    // Thumbnail logic removed
+
+    function addCurrentToCart() {
+      if (!currentProduct || typeof addToCart !== 'function') return;
+      const p = currentProduct;
+      addToCart({ id: p.id, name: p.name, emoji: p.emoji, size: p.sizes[selectedSize]?.label || '', img: p.img });
+    }
+
+    function loadProduct() {
+      const id = (new URLSearchParams(location.search).get('id')) || 'lychee';
+      currentProduct = PRODUCTS[id];
+      if (!currentProduct) { location.href = 'index.html'; return; }
+
+      const p = currentProduct;
+      const l = currentLang;
+      const col = p.color || '#E8315A';
+
+      document.title = `Lychee Fruit BV — ${p.name[l]}`;
+
+      // CSS product color
+      document.documentElement.style.setProperty('--pc', col);
+      document.documentElement.style.setProperty('--pc-dim', col + '22');
+      // Update cursor and dot colors
+      curDot.style.background = col;
+      curDot.style.boxShadow = `0 0 18px ${col}, 0 0 6px ${col}`;
+      curRing.style.borderColor = col;
+
+      // Organic image background aura
+      document.getElementById('pdpAuraBg').src = p.img;
+
+      // Hero image
+      document.getElementById('pdp-img').src = p.img;
+      document.getElementById('pdp-img').alt = p.name[l];
+      document.getElementById('pdp-emoji').textContent = p.emoji;
+      document.getElementById('pdp-flag').textContent = p.flag;
+      document.getElementById('pdp-origin-short').textContent = p.origin[l].split(',')[0];
+
+      // Thumbnails generation disabled
+
+      // Hook dots
+      ['hDot', 'hDot2', 'hDot3', 'hDot4'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.style.background = col; el.style.boxShadow = `0 0 10px ${col}`; }
+      });
+
+      // Identity
+      document.getElementById('pdp-bc').textContent = p.name[l];
+      document.getElementById('pdp-name').textContent = p.name[l];
+      document.getElementById('pdp-sub').textContent = p.subtitle[l];
+      document.getElementById('pdp-desc').textContent = p.desc[l];
+      document.getElementById('tri-origin').textContent = p.origin[l].split(',')[0];
+
+      // Accent line
+      document.getElementById('pdpAccLine').style.background =
+        `linear-gradient(to right, ${col}, transparent 55%)`;
+
+      // Qualities
+      const icons = ['🌿', '✈️', '❄️', '🔬', '🏆', '🌺'];
+      document.getElementById('pdpQualities').innerHTML = (p.details[l] || []).map((d, i) => `
+        <div class="pdp-q rv2 d${i}">
+          <div class="pdp-q-icon" style="background:${col}18;border-color:${col}28;">${icons[i] || '✦'}</div>
+          <div class="pdp-q-label">${d.trim()}</div>
+        </div>`).join('');
+
+      // Sizes
+      document.getElementById('pdpSizes').innerHTML = p.sizes.map((s, i) =>
+        `<button class="pdp-sz ${i === 0 ? 'on' : ''}" onclick="selectSz(this,${i})">${s.label}</button>`
+      ).join('');
+
+      // Lab chip
+      document.getElementById('labChip').textContent = `${p.flag} Per 100g`;
+
+      // Nutrition bars
+      const n = p.nutr || {};
+      const rows = [
+        { l: 'Energy', v: n.kcal, u: 'kcal', max: 250 },
+        { l: 'Carbohydrates', v: n.carb, u: 'g', max: 50 },
+        { l: 'Sugars', v: n.sug, u: 'g', max: 40 },
+        { l: 'Fat', v: n.fat, u: 'g', max: 20 },
+        { l: 'Protein', v: n.pro, u: 'g', max: 10 },
+        { l: 'Fibre', v: n.fib, u: 'g', max: 10 },
+      ];
+      const nutrEl = document.getElementById('pdpNutr');
+      nutrEl.innerHTML = rows.map(r => {
+        const pct = Math.min((parseFloat(r.v) || 0) / r.max * 100, 100).toFixed(1);
+        return `
+          <div class="pdp-nutr-row rv2">
+            <div class="pdp-nutr-lbl">${r.l}</div>
+            <div class="pdp-nutr-bar">
+              <div class="pdp-nutr-fill" data-w="${pct}%" style="background:${col};"></div>
+            </div>
+            <div class="pdp-nutr-val">${r.v || '—'}<span class="pdp-nutr-unit">${r.u}</span></div>
+          </div>`;
+      }).join('');
+
+      // Related
+      const others = Object.values(PRODUCTS).filter(x => x.id !== id).slice(0, 3);
+      document.getElementById('related-grid').innerHTML = others.map((r, i) => `
+        <a href="product.html?id=${r.id}" class="pdp-rel-card rv2 d${i}">
+          <div class="pr-bg" style="background: radial-gradient(circle at 50% 0%, ${r.color}22 0%, transparent 60%);"></div>
+          <div class="pr-tag" style="color: ${r.color}; border-color: ${r.color}40;">${r.flag} ${r.origin[l].split(',')[0]}</div>
+          <div class="pr-img-wrap"><img src="${r.img}" alt="${r.name[l]}" onerror="this.style.display='none'"></div>
+          <div class="pr-info">
+            <div class="pr-name"><em style="color: ${r.color}">${r.name[l]}</em></div>
+            <div class="pr-sub">${r.subtitle[l]}</div>
+          </div>
+        </a>`).join('');
+
+      // Observe all rv2
+      document.querySelectorAll('.rv2').forEach(el => rvObs.observe(el));
+      labObs.observe(nutrEl);
+    }
+
+    document.addEventListener('appReady', loadProduct);
+    if (typeof PRODUCTS !== 'undefined') loadProduct();
+  </script>
+</body>
+
+</html>
